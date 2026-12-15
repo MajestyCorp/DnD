@@ -135,6 +135,7 @@ namespace DnD.Model
             wisdom ??= new AttributeValue();
             charisma ??= new AttributeValue();
             hitPoints ??= new StatValue();
+            hitPoints.SetTemporary(hitPoints.temporary);
             throws ??= new ThrowAttributes();
             throws.strength ??= new ThrowAttribute();
             throws.dexterity ??= new ThrowAttribute();

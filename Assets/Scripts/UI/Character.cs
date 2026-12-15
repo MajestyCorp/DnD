@@ -71,6 +71,10 @@ namespace DnD.UI
 
         private void Awake()
         {
+            labelHealth.fontSizeMax = labelHealth.fontSize;
+            labelHealth.fontSizeMin = 12;
+            labelHealth.enableAutoSizing = true;
+            labelHealth.textWrappingMode = TextWrappingModes.NoWrap;
             ResetSkills.OnReset += OnReset;
             throws.character = this;
 
@@ -85,7 +89,15 @@ namespace DnD.UI
             if (_character == null)
                 return;
             _character.hitPoints.current = _character.hitPoints.max;
-            labelHealth.text = _character.hitPoints.ToString();
+            _character.hitPoints.SetTemporary(0);
+            UpdateHealthLabel(_character.hitPoints);
+        }
+
+        private void UpdateHealthLabel(StatValue hp)
+        {
+            labelHealth.text = hp.temporary > 0
+                ? $"{hp} <color=#68DBFF>+{hp.temporary}</color>"
+                : hp.ToString();
         }
 
         private void OnDestroy()
@@ -123,7 +135,7 @@ namespace DnD.UI
             labelWisdom.text = data.wisdom.ToString();
             labelCharisma.text = data.charisma.ToString();
 
-            labelHealth.text = data.hitPoints.ToString();
+            UpdateHealthLabel(data.hitPoints);
             labelInitiative.text = data.GetInitiativeInfo();
             labelArmor.text = data.GetArmorClassInfo();
             labelLevel.text = data.level.ToString();

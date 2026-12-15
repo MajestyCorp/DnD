@@ -81,6 +81,10 @@ namespace DnD.UI
         [SerializeField]
         private TMP_InputField readOnlyValueInput;
 
+        [SerializeField, Header("Temporary hit points")]
+        private Transform temporaryPanel;
+        [SerializeField] private TMP_InputField temporaryInput;
+
         [SerializeField, Header("Add Value")]
         private Transform addValuePanel;
         [SerializeField]
@@ -276,6 +280,7 @@ namespace DnD.UI
             masterTogglePanel.gameObject.SetActive(mode == EUpdatePropMode.ThrowAttribute);
             proficiencyPanel.gameObject.SetActive(mode == EUpdatePropMode.SkillAttribute);
             expertisePanel.gameObject.SetActive(mode == EUpdatePropMode.SkillAttribute);
+            temporaryPanel.gameObject.SetActive(mode == EUpdatePropMode.CurrentStat);
             addValuePanel.gameObject.SetActive(
                 mode == EUpdatePropMode.CurrentStat ||
                 (mode == EUpdatePropMode.IntValue && addBehaviour)
@@ -301,6 +306,9 @@ namespace DnD.UI
                 case EUpdatePropMode.MaxStat:
                     SetCurrentValue(statValue.current);
                     SetMaxValue(statValue.max);
+                    temporaryInput.SetTextWithoutNotify(statValue.temporary.ToString());
+                    if (mode == EUpdatePropMode.CurrentStat)
+                        ValidateHitPoints(out _, out _);
                     SetInputValue(addValueInput, 0);
                     SetInputValue(reduceValueInput, 0);
                     break;
@@ -417,6 +425,49 @@ namespace DnD.UI
             modificatorValueInput.text = value >= 0 ? "+" + value.ToString() : value.ToString();
         }
 
+        public void ButtonDecTemporary() => ChangeTemporary(-1);
+        public void ButtonIncTemporary() => ChangeTemporary(1);
+        public void ButtonClearTemporary() => ChangeTemporary(0);
+
+        private void ChangeTemporary(int delta)
+        {
+            SoundManager.Instance.PlayClick();
+            var value = GetInputValue(temporaryInput);
+            temporaryInput.text = delta == 0 ? "0" :
+                Math.Max(0L, Math.Min(int.MaxValue, (long)value + delta)).ToString();
+        }
+
+        private bool ValidateHitPoints(out int current, out int temporary)
+        {
+            var currentValid = int.TryParse(currentValueInput.text, out current);
+            var temporaryValid = int.TryParse(temporaryInput.text, out temporary)
+                || string.IsNullOrWhiteSpace(temporaryInput.text);
+
+            changeButton.interactable = currentValid && temporaryValid;
+            titleText.text = !currentValid ? "<color=#FF8888>Проверьте текущие хиты</color>"
+                : !temporaryValid ? "<color=#FF8888>Проверьте временные хиты</color>"
+                : "Изменить " + title;
+            return currentValid && temporaryValid;
+        }
+
+        private bool TryApplyHitPointInputs()
+        {
+            if (!ValidateHitPoints(out var current, out var temporary))
+                return false;
+
+            statValue.current = Mathf.Min(current, statValue.max);
+            statValue.SetTemporary(temporary);
+            return true;
+        }
+
+        public void OnTemporaryChanged(string text)
+        {
+            if (propMode != EUpdatePropMode.CurrentStat) return;
+            if (int.TryParse(text, out var value) && value < 0)
+                temporaryInput.SetTextWithoutNotify("0");
+            ValidateHitPoints(out _, out _);
+        }
+
         public void ButtonAddValue()
         {
             SoundManager.Instance.PlayClick();
@@ -428,7 +479,8 @@ namespace DnD.UI
             switch (propMode)
             {
                 case EUpdatePropMode.CurrentStat:
-                    statValue.current = Mathf.Min(statValue.current + value, statValue.max);
+                    if (value < 0 || !TryApplyHitPointInputs()) return;
+                    statValue.Heal(value);
                     callback.Invoke();
                     break;
                 case EUpdatePropMode.IntValue:
@@ -450,7 +502,8 @@ namespace DnD.UI
             switch (propMode)
             {
                 case EUpdatePropMode.CurrentStat:
-                    statValue.current = statValue.current - value;
+                    if (value < 0 || !TryApplyHitPointInputs()) return;
+                    statValue.ApplyDamage(value);
                     callback.Invoke();
                     break;
                 case EUpdatePropMode.IntValue:
@@ -523,7 +576,7 @@ namespace DnD.UI
                     callback.Invoke();
                     break;
                 case EUpdatePropMode.CurrentStat:
-                    statValue.current = GetCurrentValue();
+                    if (!TryApplyHitPointInputs()) return;
                     callback.Invoke();
                     break;
                 case EUpdatePropMode.MaxStat:
@@ -579,6 +632,7 @@ namespace DnD.UI
                 case EUpdatePropMode.CurrentStat:
                     if (value > statValue.max)
                         SetCurrentValue(statValue.max, true);
+                    ValidateHitPoints(out _, out _);
                     break;
                 case EUpdatePropMode.Attribute:
                     if (modificatorToggle.isOn)
