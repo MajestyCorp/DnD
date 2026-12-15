@@ -9,9 +9,9 @@ namespace DnD.UI
         [SerializeField]
         private List<SkillItem> items;
 
-        public void SetItem(int index, string name, SkillAttribute attribute, CharacterData character)
+        public void SetItem(int index, SkillDefinition skill, CharacterData character)
         {
-            items[index].Invalidate(name, attribute, character);
+            items[index].Invalidate(skill, character);
         }
 
         public void SetEditable(bool value)

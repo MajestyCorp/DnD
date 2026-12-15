@@ -6,7 +6,7 @@ using DnD.Model;
 
 namespace DnD.UI
 {
-    public enum EUpdatePropMode { Attribute = 0, CurrentStat = 1, MaxStat = 2, IntValue = 3, ThrowAttribute = 4, SkillAttribute = 5 }
+    public enum EUpdatePropMode { Attribute = 0, CurrentStat = 1, MaxStat = 2, IntValue = 3, ThrowAttribute = 4, SkillAttribute = 5, MasteryBonus = 6 }
     public class UpdatePropPopup : Frame
     {
         protected static UpdatePropPopup Instance { get; private set; }
@@ -50,6 +50,31 @@ namespace DnD.UI
         private Transform masterTogglePanel;
         [SerializeField]
         private Toggle masterToggle;
+        [SerializeField, Header("Skill proficiency")]
+        private Transform proficiencyPanel;
+        [SerializeField] private Toggle proficiencyToggle;
+        [SerializeField] private TMP_Text proficiencyLabel;
+        [SerializeField] private Transform expertisePanel;
+        [SerializeField] private Toggle expertiseToggle;
+
+        private ESkillProficiency SelectedProficiency => expertiseToggle.isOn
+            ? ESkillProficiency.Expertise
+            : proficiencyToggle.isOn ? ESkillProficiency.Proficient : ESkillProficiency.None;
+
+        protected override void Awake()
+        {
+            base.Awake();
+            proficiencyToggle.onValueChanged.AddListener(value =>
+            {
+                if (!value) expertiseToggle.SetIsOnWithoutNotify(false);
+                OnMasterToggleChanged(value);
+            });
+            expertiseToggle.onValueChanged.AddListener(value =>
+            {
+                if (value) proficiencyToggle.SetIsOnWithoutNotify(true);
+                OnMasterToggleChanged(value);
+            });
+        }
 
         [SerializeField, Header("Read Only Value")]
         private Transform readOnlyValuePanel;
@@ -78,21 +103,34 @@ namespace DnD.UI
         private int intValue;
         private int? intIncValue = null;
         private ThrowAttribute throwAttribute;
-        private SkillAttribute skillAttribute;
+        private SkillDefinition skill;
+        private CharacterData character;
+        private SkillAttribute SkillValue => character.skills[skill];
         private EUpdatePropMode propMode;
 
         private Action callback;
         private Action<int, int?> intCallback;
 
-        public static void Popup(string title, SkillAttribute attribute, int masteryBonus, Action callback)
+        public static void PopupMasteryBonus(CharacterData character, Action callback)
+        {
+            var instance = GetInstance();
+            instance.addBehaviour = false;
+            instance.title = "бонус мастерства";
+            instance.propMode = EUpdatePropMode.MasteryBonus;
+            instance.character = character;
+            instance.callback = callback;
+            instance.Init();
+        }
+
+        public static void Popup(SkillDefinition skill, CharacterData character, Action callback)
         {
             var instance = GetInstance();
 
             instance.addBehaviour = false;
-            instance.title = title;
+            instance.title = skill.DisplayName;
             instance.propMode = EUpdatePropMode.SkillAttribute;
-            instance.skillAttribute = attribute;
-            instance.intValue = masteryBonus;
+            instance.skill = skill;
+            instance.character = character;
             instance.callback = callback;
             instance.Init();
         }
@@ -174,6 +212,12 @@ namespace DnD.UI
             if (modifierLabel != null)
                 modifierLabel.text = mode == EUpdatePropMode.Attribute ? "Бонус" : "Модификатор";
 
+            var resultLabel = readOnlyValuePanel.Find("Label")?.GetComponent<TMP_Text>();
+            if (resultLabel != null)
+                resultLabel.text = mode == EUpdatePropMode.MasteryBonus
+                    ? $"Итог (база +{character.StandardMasteryBonus})"
+                    : "Текущее значение";
+
             currentValuePanel.gameObject.SetActive(
                 mode == EUpdatePropMode.Attribute ||
                 mode == EUpdatePropMode.CurrentStat ||
@@ -192,21 +236,26 @@ namespace DnD.UI
                 mode == EUpdatePropMode.MaxStat ||
                 (mode == EUpdatePropMode.IntValue && !addBehaviour) ||
                 mode == EUpdatePropMode.ThrowAttribute ||
+                mode == EUpdatePropMode.MasteryBonus ||
                 mode == EUpdatePropMode.SkillAttribute
             );
 
             readOnlyValuePanel.gameObject.SetActive(
                 (mode == EUpdatePropMode.IntValue && addBehaviour) ||
                 mode == EUpdatePropMode.ThrowAttribute ||
+                mode == EUpdatePropMode.MasteryBonus ||
                 mode == EUpdatePropMode.SkillAttribute
             );
             modifierValuePanel.gameObject.SetActive(
                 mode == EUpdatePropMode.Attribute ||
                 mode == EUpdatePropMode.ThrowAttribute ||
+                mode == EUpdatePropMode.MasteryBonus ||
                 mode == EUpdatePropMode.SkillAttribute ||
                 (mode == EUpdatePropMode.IntValue && intIncValue != null)
             );
             masterTogglePanel.gameObject.SetActive(mode == EUpdatePropMode.ThrowAttribute);
+            proficiencyPanel.gameObject.SetActive(mode == EUpdatePropMode.SkillAttribute);
+            expertisePanel.gameObject.SetActive(mode == EUpdatePropMode.SkillAttribute);
             addValuePanel.gameObject.SetActive(
                 mode == EUpdatePropMode.CurrentStat ||
                 (mode == EUpdatePropMode.IntValue && addBehaviour)
@@ -253,9 +302,14 @@ namespace DnD.UI
                     SetToggle(masterToggle, throwAttribute.master);
                     break;
                 case EUpdatePropMode.SkillAttribute:
-                    SetInputValue(readOnlyValueInput, skillAttribute.baseValue);
-                    SetToggle(masterToggle, skillAttribute.master);
+                    var skillAttribute = SkillValue;
+                    proficiencyLabel.text = "Владение навыком · " + skill.AbilityName;
+                    proficiencyToggle.SetIsOnWithoutNotify(skillAttribute.ProficiencyMultiplier > 0);
+                    expertiseToggle.SetIsOnWithoutNotify(skillAttribute.proficiency == ESkillProficiency.Expertise);
                     SetInputValue(modifierValueInput, skillAttribute.modifier);
+                    break;
+                case EUpdatePropMode.MasteryBonus:
+                    SetInputValue(modifierValueInput, character.MasteryBonusAdjustment);
                     break;
             }
         }
@@ -460,9 +514,12 @@ namespace DnD.UI
                     callback.Invoke();
                     break;
                 case EUpdatePropMode.SkillAttribute:
-                    skillAttribute.baseValue = GetInputValue(readOnlyValueInput);
-                    skillAttribute.modifier = GetInputValue(modifierValueInput);
-                    skillAttribute.master = masterToggle.isOn;
+                    SkillValue.modifier = GetInputValue(modifierValueInput);
+                    SkillValue.proficiency = SelectedProficiency;
+                    callback.Invoke();
+                    break;
+                case EUpdatePropMode.MasteryBonus:
+                    character.SetMasteryBonusAdjustment(GetInputValue(modifierValueInput));
                     callback.Invoke();
                     break;
             }
@@ -491,14 +548,24 @@ namespace DnD.UI
 
         public void OnModifierValueChange(string text)
         {
-            if (propMode != EUpdatePropMode.ThrowAttribute && propMode != EUpdatePropMode.SkillAttribute)
-                return;
-            var oldValue = propMode == EUpdatePropMode.ThrowAttribute
-                ? throwAttribute.GetOriginalValue() : skillAttribute.GetOriginalValue();
-            var wasMaster = propMode == EUpdatePropMode.ThrowAttribute
-                ? throwAttribute.master : skillAttribute.master;
-            var points = oldValue + GetInputValue(modifierValueInput)
-                + ((masterToggle.isOn ? 1 : 0) - (wasMaster ? 1 : 0)) * intValue;
+            var modifier = GetInputValue(modifierValueInput);
+            int points;
+            switch (propMode)
+            {
+                case EUpdatePropMode.SkillAttribute:
+                    points = SkillAttribute.CalculateValue(skill.Resolve(character).Value,
+                        character.masteryBonus, modifier, SelectedProficiency);
+                    break;
+                case EUpdatePropMode.MasteryBonus:
+                    points = character.StandardMasteryBonus + modifier;
+                    break;
+                case EUpdatePropMode.ThrowAttribute:
+                    var delta = (masterToggle.isOn ? 1 : 0) - (throwAttribute.master ? 1 : 0);
+                    points = throwAttribute.GetOriginalValue() + modifier + delta * intValue;
+                    break;
+                default:
+                    return;
+            }
             SetInputValue(readOnlyValueInput, points);
         }
 

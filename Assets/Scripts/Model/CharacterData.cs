@@ -20,7 +20,8 @@ namespace DnD.Model
             85000, 100000, 120000, 140000, 165000, 195000, 225000, 265000, 305000, 355000
         };
 
-        public int dataVersion = 1;
+        private const int CurrentVersion = 2;
+        public int dataVersion = CurrentVersion;
 
         public bool isSelected = false;
         public string id;              // Уникальный ID персонажа (GUID)
@@ -56,7 +57,19 @@ namespace DnD.Model
         public int experience = 0;
         public int speed = 30;
 
-        public int masteryBonus = 0;
+        public int masteryBonus = 2;
+        [JsonProperty] private int? masteryBonusAdjustment = 0;
+
+        private static int BaseMasteryBonus(int level) => 2 + (level - 1) / 4;
+
+        [JsonIgnore] public int StandardMasteryBonus => BaseMasteryBonus(level);
+        [JsonIgnore] public int MasteryBonusAdjustment => masteryBonusAdjustment ?? 0;
+
+        public void SetMasteryBonusAdjustment(int adjustment)
+        {
+            masteryBonusAdjustment = adjustment;
+            masteryBonus = StandardMasteryBonus + adjustment;
+        }
 
         public ThrowAttributes throws = new();
         public SkillAttributes skills = new();
@@ -98,6 +111,8 @@ namespace DnD.Model
         {
             // Old files do not contain a version field.
             dataVersion = 0;
+            masteryBonus = 0;
+            masteryBonusAdjustment = null;
         }
 
         [OnDeserialized]
@@ -110,7 +125,7 @@ namespace DnD.Model
         {
             if (!Guid.TryParse(id, out _))
                 throw new JsonSerializationException("Invalid character ID.");
-            if (dataVersion > 1)
+            if (dataVersion > CurrentVersion)
                 throw new JsonSerializationException("Unsupported character version.");
 
             strength ??= new AttributeValue();
@@ -159,8 +174,8 @@ namespace DnD.Model
             {
                 // Preserve the old skill totals: the old calculation included save-specific bonuses.
                 skills.MigrateLegacyModifiers(this);
-                dataVersion = 1;
             }
+            dataVersion = CurrentVersion;
             Recalculate();
         }
 
@@ -176,6 +191,10 @@ namespace DnD.Model
         {
             experience = Mathf.Max(0, experience);
             level = GetLevelForExperience(experience);
+            var standardBonus = StandardMasteryBonus;
+            // Older profiles stored only the total, with zero as the default.
+            masteryBonusAdjustment ??= masteryBonus == 0 ? 0 : masteryBonus - standardBonus;
+            masteryBonus = standardBonus + masteryBonusAdjustment.Value;
 
             foreach (var attribute in new[] { strength, dexterity, constitution, intelligence, wisdom, charisma })
                 if (attribute.auto)

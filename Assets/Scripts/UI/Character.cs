@@ -247,7 +247,7 @@ namespace DnD.UI
                     UpdatePropPopup.Popup("Опыт", _character.experience, editMode == EEditMode.Show, SaveValue);
                     break;
                 case 4:
-                    UpdatePropPopup.Popup("Бонус мастерства", _character.masteryBonus, false, SaveValue);
+                    UpdatePropPopup.PopupMasteryBonus(_character, SaveCharacter);
                     break;
             }
         }
@@ -266,9 +266,6 @@ namespace DnD.UI
                     break;
                 case 3:
                     _character.experience = value;
-                    break;
-                case 4:
-                    _character.masteryBonus = value;
                     break;
             }
 

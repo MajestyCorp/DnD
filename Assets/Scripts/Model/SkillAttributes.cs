@@ -1,98 +1,118 @@
-﻿using UnityEngine;
 using System;
 using System.Collections.Generic;
-using System.Text;
+using Newtonsoft.Json;
 
 namespace DnD.Model
 {
+    public enum ESkillType
+    {
+        Acrobatics, Investigation, Athletics, Perception, Survival, Performance,
+        Intimidation, History, SleightOfHand, Arcana, Medicine, Deception,
+        Nature, Insight, Religion, Stealth, Persuasion, AnimalHandling
+    }
+
+    public enum EAbilityType { Strength, Dexterity, Constitution, Intelligence, Wisdom, Charisma }
+
+    public sealed class SkillDefinition
+    {
+        public ESkillType Type { get; }
+        public EAbilityType Ability { get; }
+        // Keep save keys stable across enum renames and translations.
+        public string Key { get; }
+        internal string LegacyKey { get; }
+        public string DisplayName => LegacyKey;
+
+        internal SkillDefinition(ESkillType type, string key, string legacyKey, EAbilityType ability)
+        {
+            Type = type;
+            Key = key;
+            LegacyKey = legacyKey;
+            Ability = ability;
+        }
+
+        public string AbilityName => Ability switch
+        {
+            EAbilityType.Strength => "Сила",
+            EAbilityType.Dexterity => "Ловкость",
+            EAbilityType.Constitution => "Телосложение",
+            EAbilityType.Intelligence => "Интеллект",
+            EAbilityType.Wisdom => "Мудрость",
+            EAbilityType.Charisma => "Харизма",
+            _ => throw new ArgumentOutOfRangeException()
+        };
+
+        public (AttributeValue Value, ThrowAttribute Save) Resolve(CharacterData data) => Ability switch
+        {
+            EAbilityType.Strength => (data.strength, data.throws.strength),
+            EAbilityType.Dexterity => (data.dexterity, data.throws.dexterity),
+            EAbilityType.Constitution => (data.constitution, data.throws.constitution),
+            EAbilityType.Intelligence => (data.intelligence, data.throws.intelligence),
+            EAbilityType.Wisdom => (data.wisdom, data.throws.wisdom),
+            EAbilityType.Charisma => (data.charisma, data.throws.charisma),
+            _ => throw new ArgumentOutOfRangeException()
+        };
+    }
+
     [Serializable]
     public class SkillAttributes
     {
-        public Dictionary<string, SkillAttribute> attributes;
-
-        public SkillAttributes()
+        public static readonly IReadOnlyList<SkillDefinition> Definitions = Array.AsReadOnly(new[]
         {
-            attributes = new Dictionary<string, SkillAttribute>();
+            new SkillDefinition(ESkillType.Acrobatics, "Acrobatics", "Акробатика", EAbilityType.Dexterity),
+            new SkillDefinition(ESkillType.Investigation, "Investigation", "Анализ", EAbilityType.Intelligence),
+            new SkillDefinition(ESkillType.Athletics, "Athletics", "Атлетика", EAbilityType.Strength),
+            new SkillDefinition(ESkillType.Perception, "Perception", "Внимательность", EAbilityType.Wisdom),
+            new SkillDefinition(ESkillType.Survival, "Survival", "Выживание", EAbilityType.Wisdom),
+            new SkillDefinition(ESkillType.Performance, "Performance", "Выступление", EAbilityType.Charisma),
+            new SkillDefinition(ESkillType.Intimidation, "Intimidation", "Запугивание", EAbilityType.Charisma),
+            new SkillDefinition(ESkillType.History, "History", "История", EAbilityType.Intelligence),
+            new SkillDefinition(ESkillType.SleightOfHand, "SleightOfHand", "Ловкость рук", EAbilityType.Dexterity),
+            new SkillDefinition(ESkillType.Arcana, "Arcana", "Магия", EAbilityType.Intelligence),
+            new SkillDefinition(ESkillType.Medicine, "Medicine", "Медицина", EAbilityType.Wisdom),
+            new SkillDefinition(ESkillType.Deception, "Deception", "Обман", EAbilityType.Charisma),
+            new SkillDefinition(ESkillType.Nature, "Nature", "Природа", EAbilityType.Intelligence),
+            new SkillDefinition(ESkillType.Insight, "Insight", "Проницательность", EAbilityType.Wisdom),
+            new SkillDefinition(ESkillType.Religion, "Religion", "Религия", EAbilityType.Intelligence),
+            new SkillDefinition(ESkillType.Stealth, "Stealth", "Скрытность", EAbilityType.Dexterity),
+            new SkillDefinition(ESkillType.Persuasion, "Persuasion", "Убеждение", EAbilityType.Charisma),
+            new SkillDefinition(ESkillType.AnimalHandling, "AnimalHandling", "Уход за животными", EAbilityType.Wisdom),
+        });
 
-            attributes.TryAdd("Акробатика", new SkillAttribute());
-            attributes.TryAdd("Анализ", new SkillAttribute());
-            attributes.TryAdd("Атлетика", new SkillAttribute());
-            attributes.TryAdd("Внимательность", new SkillAttribute());
-            attributes.TryAdd("Выживание", new SkillAttribute());
-            attributes.TryAdd("Выступление", new SkillAttribute());
-            attributes.TryAdd("Запугивание", new SkillAttribute());
-            attributes.TryAdd("История", new SkillAttribute());
-            attributes.TryAdd("Ловкость рук", new SkillAttribute());
-            attributes.TryAdd("Магия", new SkillAttribute());
-            attributes.TryAdd("Медицина", new SkillAttribute());
-            attributes.TryAdd("Обман", new SkillAttribute());
-            attributes.TryAdd("Природа", new SkillAttribute());
-            attributes.TryAdd("Проницательность", new SkillAttribute());
-            attributes.TryAdd("Религия", new SkillAttribute());
-            attributes.TryAdd("Скрытность", new SkillAttribute());
-            attributes.TryAdd("Убеждение", new SkillAttribute());
-            attributes.TryAdd("Уход за животными", new SkillAttribute());
-        }
+        [JsonProperty("attributes")]
+        private Dictionary<string, SkillAttribute> attributes;
+
+        public SkillAttribute this[SkillDefinition skill] => attributes[skill.Key];
+
+        public SkillAttributes() => Normalize();
 
         public void Normalize()
         {
-            var defaults = new SkillAttributes().attributes;
             attributes ??= new Dictionary<string, SkillAttribute>();
-            foreach (var key in defaults.Keys)
-                if (!attributes.TryGetValue(key, out var value) || value == null)
-                    attributes[key] = defaults[key];
+            foreach (var skill in Definitions)
+            {
+                // Keep unrecognized entries for export. Prefer the stable key in mixed files.
+                attributes.TryGetValue(skill.LegacyKey, out var legacy);
+                if (!attributes.TryGetValue(skill.Key, out var value) || value == null)
+                    attributes[skill.Key] = legacy ?? new SkillAttribute();
+                attributes.Remove(skill.LegacyKey);
+            }
         }
 
         public void MigrateLegacyModifiers(CharacterData data)
         {
-            foreach (var pair in attributes)
+            foreach (var definition in Definitions)
             {
-                var savingThrow = GetRelatedSavingThrow(data, pair.Key);
-                if (savingThrow == null)
-                    continue;
-                pair.Value.modifier += savingThrow.modifier
-                    + ((savingThrow.master ? 1 : 0) - (pair.Value.master ? 1 : 0)) * data.masteryBonus;
+                var save = definition.Resolve(data).Save;
+                var skill = this[definition];
+                skill.modifier += save.modifier
+                    + ((save.master ? 1 : 0) - skill.ProficiencyMultiplier) * data.masteryBonus;
             }
-        }
-
-        public static bool IsRelatedAbilitySelected(CharacterData data, string skill)
-        {
-            return data != null && GetRelatedSavingThrow(data, skill)?.master == true;
-        }
-
-        private static ThrowAttribute GetRelatedSavingThrow(CharacterData data, string skill)
-        {
-            return skill switch
-            {
-                "Атлетика" => data.throws.strength,
-                "Акробатика" or "Ловкость рук" or "Скрытность" => data.throws.dexterity,
-                "Анализ" or "История" or "Магия" or "Природа" or "Религия" => data.throws.intelligence,
-                "Внимательность" or "Выживание" or "Медицина" or "Проницательность" or "Уход за животными" => data.throws.wisdom,
-                "Выступление" or "Запугивание" or "Обман" or "Убеждение" => data.throws.charisma,
-                _ => null
-            };
         }
 
         public void Invalidate(CharacterData data)
         {
-            attributes["Акробатика"].Invalidate(data.dexterity, data.masteryBonus);
-            attributes["Анализ"].Invalidate(data.intelligence, data.masteryBonus);
-            attributes["Атлетика"].Invalidate(data.strength, data.masteryBonus);
-            attributes["Внимательность"].Invalidate(data.wisdom, data.masteryBonus);
-            attributes["Выживание"].Invalidate(data.wisdom, data.masteryBonus);
-            attributes["Выступление"].Invalidate(data.charisma, data.masteryBonus);
-            attributes["Запугивание"].Invalidate(data.charisma, data.masteryBonus);
-            attributes["История"].Invalidate(data.intelligence, data.masteryBonus);
-            attributes["Ловкость рук"].Invalidate(data.dexterity, data.masteryBonus);
-            attributes["Магия"].Invalidate(data.intelligence, data.masteryBonus);
-            attributes["Медицина"].Invalidate(data.wisdom, data.masteryBonus);
-            attributes["Обман"].Invalidate(data.charisma, data.masteryBonus);
-            attributes["Природа"].Invalidate(data.intelligence, data.masteryBonus);
-            attributes["Проницательность"].Invalidate(data.wisdom, data.masteryBonus);
-            attributes["Религия"].Invalidate(data.intelligence, data.masteryBonus);
-            attributes["Скрытность"].Invalidate(data.dexterity, data.masteryBonus);
-            attributes["Убеждение"].Invalidate(data.charisma, data.masteryBonus);
-            attributes["Уход за животными"].Invalidate(data.wisdom, data.masteryBonus);
+            foreach (var skill in Definitions)
+                this[skill].Invalidate(skill.Resolve(data).Value, data.masteryBonus);
         }
     }
 }

@@ -36,12 +36,12 @@ namespace DnD.UI
 
         private void InitRows(CharacterData data)
         {
-            var skills = data.skills.attributes;
+            var skills = SkillAttributes.Definitions;
             var index = 0;
             var row = this.row;
             items.Add(row);
 
-            foreach (var (key, value) in skills)
+            foreach (var skill in skills)
             {
                 if (index % 3 == 0 && index > 0)
                 {
@@ -49,7 +49,7 @@ namespace DnD.UI
                     items.Add(row);
                 }
 
-                row.SetItem(index % 3, key, value, data);
+                row.SetItem(index % 3, skill, data);
                 row.SetEditable(editable);
 
                 index++;
@@ -58,13 +58,13 @@ namespace DnD.UI
 
         private void UpdateRows(CharacterData data)
         {
-            var skills = data.skills.attributes;
+            var skills = SkillAttributes.Definitions;
             var index = 0;
 
-            foreach (var (key, value) in skills)
+            foreach (var skill in skills)
             {
                 var row = items[(int)(index / 3)];
-                row.SetItem(index % 3, key, value, data);
+                row.SetItem(index % 3, skill, data);
                 row.SetEditable(editable);
 
                 index++;

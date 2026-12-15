@@ -1,30 +1,52 @@
-using UnityEngine;
+using Newtonsoft.Json;
 using System;
 
 namespace DnD.Model
 {
+    public enum ESkillProficiency { None = 0, Proficient = 1, Expertise = 2 }
+
     [Serializable]
     public class SkillAttribute
     {
         public int baseValue;
         public int modifier;
-        public bool master = false;
+        [JsonIgnore] public ESkillProficiency proficiency;
+        [JsonIgnore] public int ProficiencyMultiplier => (int)proficiency;
+
+        // Keep the original JSON format regardless of property order.
+        [JsonProperty("master")]
+        private bool Master
+        {
+            get => proficiency != ESkillProficiency.None;
+            set
+            {
+                if (proficiency != ESkillProficiency.Expertise)
+                    proficiency = value ? ESkillProficiency.Proficient : ESkillProficiency.None;
+            }
+        }
+
+        [JsonProperty("expertise")]
+        private bool Expertise
+        {
+            get => proficiency == ESkillProficiency.Expertise;
+            set { if (value) proficiency = ESkillProficiency.Expertise; }
+        }
 
         public SkillAttribute(int baseValue = 0, int modifier = 0, bool master = false)
         {
             this.baseValue = baseValue;
             this.modifier = modifier;
-            this.master = master;
+            Master = master;
         }
 
         public void Invalidate(AttributeValue attribute, int masteryBonus)
         {
-            baseValue = attribute.TotalModifier + modifier + (master ? masteryBonus : 0);
+            baseValue = CalculateValue(attribute, masteryBonus, modifier, proficiency);
         }
 
-        public int GetOriginalValue()
+        public static int CalculateValue(AttributeValue attribute, int masteryBonus, int modifier, ESkillProficiency proficiency)
         {
-            return baseValue - modifier;
+            return attribute.TotalModifier + modifier + (int)proficiency * masteryBonus;
         }
 
         public override string ToString()
