@@ -52,9 +52,9 @@ namespace DnD.UI
             if (rawExportButton != null) rawExportButton.SetActive(true);
             toggleSelect.SetIsOnWithoutNotify(false);
             gameObject.SetActive(true);
-            buttonDelete.gameObject.SetActive(true);
-            areaHealth.gameObject.SetActive(false);
-            areaLevel.gameObject.SetActive(false);
+            if (buttonDelete != null) buttonDelete.gameObject.SetActive(true);
+            if (areaHealth != null) areaHealth.gameObject.SetActive(false);
+            if (areaLevel != null) areaLevel.gameObject.SetActive(false);
         }
 
         public void ButtonExportRaw()
@@ -96,9 +96,9 @@ namespace DnD.UI
 
         private void FillData(CharacterData character)
         {
-            buttonDelete.gameObject.SetActive(false);
-            areaHealth.gameObject.SetActive(true);
-            areaLevel.gameObject.SetActive(true);
+            if (buttonDelete != null) buttonDelete.gameObject.SetActive(false);
+            if (areaHealth != null) areaHealth.gameObject.SetActive(true);
+            if (areaLevel != null) areaLevel.gameObject.SetActive(true);
 
             toggleSelect.SetIsOnWithoutNotify(character.isSelected);
             labelName.text = character.name;
