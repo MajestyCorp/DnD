@@ -228,10 +228,6 @@ namespace DnD.UI
 
         public void ButtonEditValue(int index)
         {
-            // Level is derived from XP; tapping it edits the XP total instead.
-            if (index == 2)
-                index = 3;
-
             SoundManager.Instance.PlayClick();
             _currentPropIndex = index;
 
@@ -242,6 +238,9 @@ namespace DnD.UI
                     break;
                 case 1:
                     UpdatePropPopup.Popup("Класс Брони", _character.armorClass, false, SaveValue, _character.armorClassInc);
+                    break;
+                case 2:
+                    UpdatePropPopup.PopupLevel(_character, SaveCharacter);
                     break;
                 case 3:
                     UpdatePropPopup.Popup("Опыт", _character.experience, editMode == EEditMode.Show, SaveValue);

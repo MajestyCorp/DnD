@@ -179,6 +179,16 @@ namespace DnD.Model
             Recalculate();
         }
 
+        public static int MaxLevel => levelExperienceThresholds.Length;
+
+        public int GetExperienceForLevel(int selectedLevel)
+        {
+            selectedLevel = Mathf.Clamp(selectedLevel, 1, MaxLevel);
+            return selectedLevel == GetLevelForExperience(experience)
+                ? experience
+                : levelExperienceThresholds[selectedLevel - 1];
+        }
+
         public static int GetLevelForExperience(int experience)
         {
             for (var index = levelExperienceThresholds.Length - 1; index > 0; index--)

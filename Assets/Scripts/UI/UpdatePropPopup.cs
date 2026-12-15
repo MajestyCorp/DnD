@@ -6,7 +6,7 @@ using DnD.Model;
 
 namespace DnD.UI
 {
-    public enum EUpdatePropMode { Attribute = 0, CurrentStat = 1, MaxStat = 2, IntValue = 3, ThrowAttribute = 4, SkillAttribute = 5, MasteryBonus = 6 }
+    public enum EUpdatePropMode { Attribute = 0, CurrentStat = 1, MaxStat = 2, IntValue = 3, ThrowAttribute = 4, SkillAttribute = 5, MasteryBonus = 6, Level = 7 }
     public class UpdatePropPopup : Frame
     {
         protected static UpdatePropPopup Instance { get; private set; }
@@ -111,6 +111,17 @@ namespace DnD.UI
         private Action callback;
         private Action<int, int?> intCallback;
 
+        public static void PopupLevel(CharacterData character, Action callback)
+        {
+            var instance = GetInstance();
+            instance.addBehaviour = false;
+            instance.title = "уровень";
+            instance.propMode = EUpdatePropMode.Level;
+            instance.character = character;
+            instance.callback = callback;
+            instance.Init();
+        }
+
         public static void PopupMasteryBonus(CharacterData character, Action callback)
         {
             var instance = GetInstance();
@@ -214,11 +225,18 @@ namespace DnD.UI
 
             var resultLabel = readOnlyValuePanel.Find("Label")?.GetComponent<TMP_Text>();
             if (resultLabel != null)
-                resultLabel.text = mode == EUpdatePropMode.MasteryBonus
-                    ? $"Итог (база +{character.StandardMasteryBonus})"
-                    : "Текущее значение";
+                resultLabel.text = mode switch
+                {
+                    EUpdatePropMode.MasteryBonus => $"Итог (база +{character.StandardMasteryBonus})",
+                    EUpdatePropMode.Level => "Опыт после изменения",
+                    _ => "Текущее значение"
+                };
+
+            currentLabelText.text = mode == EUpdatePropMode.Level ? "Уровень" : "Текущее значение";
+            changeButton.interactable = true;
 
             currentValuePanel.gameObject.SetActive(
+                mode == EUpdatePropMode.Level ||
                 mode == EUpdatePropMode.Attribute ||
                 mode == EUpdatePropMode.CurrentStat ||
                 (mode == EUpdatePropMode.IntValue && !addBehaviour)
@@ -231,6 +249,7 @@ namespace DnD.UI
 
             addButton.gameObject.SetActive(false);
             changeButton.gameObject.SetActive(
+                mode == EUpdatePropMode.Level ||
                 mode == EUpdatePropMode.Attribute ||
                 mode == EUpdatePropMode.CurrentStat ||
                 mode == EUpdatePropMode.MaxStat ||
@@ -241,6 +260,7 @@ namespace DnD.UI
             );
 
             readOnlyValuePanel.gameObject.SetActive(
+                mode == EUpdatePropMode.Level ||
                 (mode == EUpdatePropMode.IntValue && addBehaviour) ||
                 mode == EUpdatePropMode.ThrowAttribute ||
                 mode == EUpdatePropMode.MasteryBonus ||
@@ -283,6 +303,10 @@ namespace DnD.UI
                     SetMaxValue(statValue.max);
                     SetInputValue(addValueInput, 0);
                     SetInputValue(reduceValueInput, 0);
+                    break;
+                case EUpdatePropMode.Level:
+                    SetCurrentValue(character.level, true);
+                    UpdateLevelPreview();
                     break;
                 case EUpdatePropMode.IntValue:
                     SetCurrentValue(intValue);
@@ -332,6 +356,7 @@ namespace DnD.UI
         {
             return propMode switch
             {
+                EUpdatePropMode.Level => value < CharacterData.MaxLevel,
                 EUpdatePropMode.CurrentStat => value < statValue.max,
                 _ => true,
             };
@@ -341,7 +366,8 @@ namespace DnD.UI
         {
             SoundManager.Instance.PlayClick();
             var value = GetCurrentValue();
-            SetCurrentValue(--value);
+            if (propMode != EUpdatePropMode.Level || value > 1)
+                SetCurrentValue(--value);
         }
 
         public void ButtonIncCurrentValue()
@@ -518,6 +544,11 @@ namespace DnD.UI
                     SkillValue.proficiency = SelectedProficiency;
                     callback.Invoke();
                     break;
+                case EUpdatePropMode.Level:
+                    if (!UpdateLevelPreview()) return;
+                    character.experience = character.GetExperienceForLevel(GetCurrentValue());
+                    callback.Invoke();
+                    break;
                 case EUpdatePropMode.MasteryBonus:
                     character.SetMasteryBonusAdjustment(GetInputValue(modifierValueInput));
                     callback.Invoke();
@@ -526,11 +557,25 @@ namespace DnD.UI
             Hide();
         }
 
+        private bool UpdateLevelPreview()
+        {
+            var level = GetCurrentValue();
+            var valid = level >= 1 && level <= CharacterData.MaxLevel;
+            changeButton.interactable = valid;
+            readOnlyValueInput.SetTextWithoutNotify(valid
+                ? character.GetExperienceForLevel(level).ToString()
+                : string.Empty);
+            return valid;
+        }
+
         public void OnCurrentValueChange(string text)
         {
             var value = GetCurrentValue();
             switch (propMode)
             {
+                case EUpdatePropMode.Level:
+                    UpdateLevelPreview();
+                    break;
                 case EUpdatePropMode.CurrentStat:
                     if (value > statValue.max)
                         SetCurrentValue(statValue.max, true);
