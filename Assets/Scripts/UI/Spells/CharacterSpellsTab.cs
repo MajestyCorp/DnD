@@ -1,4 +1,5 @@
-using System;
+using System.Linq;
+using TMPro;
 using System.Collections.Generic;
 using DnD.Model;
 using UnityEngine;
@@ -11,13 +12,19 @@ namespace DnD.UI.Spells
         [SerializeField] private Transform toolbar;
         [SerializeField] private GameObject emptyMessage;
         [SerializeField] private SpellLibraryPopup libraryPopup;
+        [SerializeField] private TMP_Dropdown levelFilter;
+
+        private const int AllLevels = -1;
+        private readonly List<int> levels = new();
+        private List<SpellListEntry> entries = new();
+        private int selectedLevel = AllLevels;
         private bool editable;
         private CharacterData character;
 
         private void Awake()
         {
+            levelFilter.onValueChanged.AddListener(OnLevelChanged);
             CharacterManager.Instance.OnSetActiveCharacter += OnCharacterChanged;
-            OnCharacterChanged(CharacterManager.Instance.ActiveCharacter);
         }
 
         private void OnEnable()
@@ -28,6 +35,8 @@ namespace DnD.UI.Spells
 
         private void OnDestroy()
         {
+            if (levelFilter != null)
+                levelFilter.onValueChanged.RemoveListener(OnLevelChanged);
             if (CharacterManager.Instance != null)
                 CharacterManager.Instance.OnSetActiveCharacter -= OnCharacterChanged;
         }
@@ -36,31 +45,70 @@ namespace DnD.UI.Spells
         {
             editable = value;
             toolbar.gameObject.SetActive(value);
+            if (value && selectedLevel != AllLevels)
+            {
+                selectedLevel = AllLevels;
+                levelFilter.SetValueWithoutNotify(0);
+                ShowEntries();
+            }
+            levelFilter.gameObject.SetActive(!value && levels.Count > 1);
             listView.SetEditable(value, Reorder);
         }
 
         private void Reorder(string id, int index)
         {
-            if (!editable || !ReferenceEquals(character, CharacterManager.Instance.ActiveCharacter)) 
+            if (!editable || !ReferenceEquals(character, CharacterManager.Instance.ActiveCharacter))
                 return;
             CharacterSpellSelection.Move(character, id, index);
             Refresh();
         }
 
-        private void OnCharacterChanged(CharacterData data) 
-        { 
-            character = data; 
-            Refresh(); 
+        private void OnCharacterChanged(CharacterData data)
+        {
+            if (character?.id != data?.id)
+                selectedLevel = AllLevels;
+            character = data;
+            Refresh();
         }
 
         private void Refresh()
         {
             var catalog = SpellLibrary.Catalog;
-            var entries = character != null && catalog != null
+            entries = character != null && catalog != null
                 ? SpellListEntry.ForCharacter(character, catalog) : new List<SpellListEntry>();
-            listView.SetItems(entries, Remove);
+
+            levels.Clear();
+            levels.Add(AllLevels);
+            levels.AddRange(entries.Where(e => e.Spell != null)
+                .Select(e => e.Spell.level).Distinct().OrderBy(level => level));
+            if (!levels.Contains(selectedLevel))
+                selectedLevel = AllLevels;
+
+            var labels = new List<string> { "Все круги" };
+            for (var i = 1; i < levels.Count; i++)
+                labels.Add(levels[i] == 0 ? "Заговоры" : $"{levels[i]} круг");
+
+            levelFilter.ClearOptions();
+            levelFilter.AddOptions(labels);
+            levelFilter.SetValueWithoutNotify(levels.IndexOf(selectedLevel));
+            levelFilter.RefreshShownValue();
+            ShowEntries();
             SetEditable(editable);
-            emptyMessage.SetActive(character != null && character.spellIds.Count == 0);
+            emptyMessage.SetActive(character != null && entries.Count == 0);
+        }
+
+        private void OnLevelChanged(int index)
+        {
+            if (editable || index < 0 || index >= levels.Count) return;
+            selectedLevel = levels[index];
+            ShowEntries();
+        }
+
+        private void ShowEntries()
+        {
+            var visible = selectedLevel == AllLevels
+                ? entries : entries.FindAll(entry => entry.Spell?.level == selectedLevel);
+            listView.SetItems(visible, Remove);
         }
 
         public void ButtonAdd()
