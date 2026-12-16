@@ -29,7 +29,7 @@ namespace DnD.UI
             if (dropdown == null)
                 return;
 
-            var labels = new List<string> { "Выберите…" };
+            var labels = new List<string> { LocalizationManager.Get("ui.choose") };
             var ids = new HashSet<string>(StringComparer.Ordinal);
             var selectedIndex = 0;
             if (choices != null)
@@ -43,7 +43,7 @@ namespace DnD.UI
                         continue;
                     }
                     options.Add(choice);
-                    labels.Add(choice.displayName);
+                    labels.Add(LocalizationManager.Option(choice.id, choice.displayName));
                     if (string.Equals(choice.id, selectedId, StringComparison.Ordinal))
                         selectedIndex = options.Count;
                 }

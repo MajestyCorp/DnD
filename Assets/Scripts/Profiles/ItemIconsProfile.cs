@@ -33,6 +33,7 @@ namespace DnD.Profiles
     public class ItemGroup
     {
         public string Name;
+        public string localizationId;
         public List<Sprite> icons;
     }
 }

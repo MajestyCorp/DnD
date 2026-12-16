@@ -286,9 +286,18 @@ namespace DnD.UI
             rootScrollRect.verticalNormalizedPosition = 1;
         }
 
+        private static void TranslateOptions(TMP_Dropdown dropdown, params string[] keys)
+        {
+            for (int i = 0; i < keys.Length && i < dropdown.options.Count; i++)
+                dropdown.options[i].text = LocalizationManager.Get("ui." + keys[i]);
+            dropdown.RefreshShownValue();
+        }
+
         private void UpdateUI()
         {
-            titleText.text = createMode ? "Создать\nпредмет" : "Изменить\nпредмет";
+            TranslateOptions(typeDropdown, "weapon", "armor", "consumable", "tool", "accessory", "questItem", "misc");
+            TranslateOptions(rarityDropdown, "common", "uncommon", "rare", "mythical", "legendary", "artifact");
+            titleText.text = createMode ? LocalizationManager.Get("ui.createItem") : LocalizationManager.Get("ui.editItem");
             createButton.gameObject.SetActive(createMode);
             changeButton.gameObject.SetActive(!createMode);
         }

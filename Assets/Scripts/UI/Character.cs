@@ -75,6 +75,7 @@ namespace DnD.UI
             labelHealth.fontSizeMin = 12;
             labelHealth.enableAutoSizing = true;
             labelHealth.textWrappingMode = TextWrappingModes.NoWrap;
+            LocalizationManager.OnLanguageChanged += RefreshLanguage;
             ResetSkills.OnReset += OnReset;
             throws.character = this;
 
@@ -82,6 +83,11 @@ namespace DnD.UI
             Invalidate(CharacterManager.Instance.ActiveCharacter);
 
             SetEditMode(false);
+        }
+
+        private void RefreshLanguage()
+        {
+            if (_character != null) skills.Invalidate(_character);
         }
 
         private void OnReset()
@@ -102,6 +108,7 @@ namespace DnD.UI
 
         private void OnDestroy()
         {
+            LocalizationManager.OnLanguageChanged -= RefreshLanguage;
             ResetSkills.OnReset -= OnReset;
             if (CharacterManager.Instance != null)
                 CharacterManager.Instance.OnSetActiveCharacter -= OnSetActiveCharacter;
@@ -202,22 +209,22 @@ namespace DnD.UI
             switch (index)
             {
                 case 0:
-                    UpdatePropPopup.Popup("Силу", _character.strength, SaveCharacter);
+                    UpdatePropPopup.Popup(LocalizationManager.Get("ui.strAcc"), _character.strength, SaveCharacter);
                     break;
                 case 1:
-                    UpdatePropPopup.Popup("Ловкость", _character.dexterity, SaveCharacter);
+                    UpdatePropPopup.Popup(LocalizationManager.Get("ui.dexterity"), _character.dexterity, SaveCharacter);
                     break;
                 case 2:
-                    UpdatePropPopup.Popup("Телосложение", _character.constitution, SaveCharacter);
+                    UpdatePropPopup.Popup(LocalizationManager.Get("ui.constitution"), _character.constitution, SaveCharacter);
                     break;
                 case 3:
-                    UpdatePropPopup.Popup("Интеллект", _character.intelligence, SaveCharacter);
+                    UpdatePropPopup.Popup(LocalizationManager.Get("ui.intelligence"), _character.intelligence, SaveCharacter);
                     break;
                 case 4:
-                    UpdatePropPopup.Popup("Мудрость", _character.wisdom, SaveCharacter);
+                    UpdatePropPopup.Popup(LocalizationManager.Get("ui.wisdom"), _character.wisdom, SaveCharacter);
                     break;
                 case 5:
-                    UpdatePropPopup.Popup("Харизму", _character.charisma, SaveCharacter);
+                    UpdatePropPopup.Popup(LocalizationManager.Get("ui.chaAcc"), _character.charisma, SaveCharacter);
                     break;
             }
         }
@@ -231,9 +238,9 @@ namespace DnD.UI
             {
                 case 0:
                     if (editMode == EEditMode.Edit)
-                        UpdatePropPopup.Popup("Хит Поинты", _character.hitPoints, EUpdatePropMode.MaxStat, SaveCharacter);
+                        UpdatePropPopup.Popup(LocalizationManager.Get("ui.hp"), _character.hitPoints, EUpdatePropMode.MaxStat, SaveCharacter);
                     else
-                        UpdatePropPopup.Popup("Хит Поинты", _character.hitPoints, EUpdatePropMode.CurrentStat, SaveCharacter);
+                        UpdatePropPopup.Popup(LocalizationManager.Get("ui.hp"), _character.hitPoints, EUpdatePropMode.CurrentStat, SaveCharacter);
                     break;
             }
         }
@@ -246,16 +253,16 @@ namespace DnD.UI
             switch (index)
             {
                 case 0:
-                    UpdatePropPopup.Popup("Инициативу", _character.initiative, false, SaveValue, _character.initiativeInc);
+                    UpdatePropPopup.Popup(LocalizationManager.Get("ui.initiative"), _character.initiative, false, SaveValue, _character.initiativeInc);
                     break;
                 case 1:
-                    UpdatePropPopup.Popup("Класс Брони", _character.armorClass, false, SaveValue, _character.armorClassInc);
+                    UpdatePropPopup.Popup(LocalizationManager.Get("ui.armorClass"), _character.armorClass, false, SaveValue, _character.armorClassInc);
                     break;
                 case 2:
                     UpdatePropPopup.PopupLevel(_character, SaveCharacter);
                     break;
                 case 3:
-                    UpdatePropPopup.Popup("Опыт", _character.experience, editMode == EEditMode.Show, SaveValue);
+                    UpdatePropPopup.Popup(LocalizationManager.Get("ui.xp"), _character.experience, editMode == EEditMode.Show, SaveValue);
                     break;
                 case 4:
                     UpdatePropPopup.PopupMasteryBonus(_character, SaveCharacter);

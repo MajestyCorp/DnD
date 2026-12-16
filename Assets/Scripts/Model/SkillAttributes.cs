@@ -20,7 +20,7 @@ namespace DnD.Model
         // Keep save keys stable across enum renames and translations.
         public string Key { get; }
         internal string LegacyKey { get; }
-        public string DisplayName => LegacyKey;
+        public string DisplayName => LocalizationManager.Get("skill." + Key);
 
         internal SkillDefinition(ESkillType type, string key, string legacyKey, EAbilityType ability)
         {
@@ -32,12 +32,12 @@ namespace DnD.Model
 
         public string AbilityName => Ability switch
         {
-            EAbilityType.Strength => "Сила",
-            EAbilityType.Dexterity => "Ловкость",
-            EAbilityType.Constitution => "Телосложение",
-            EAbilityType.Intelligence => "Интеллект",
-            EAbilityType.Wisdom => "Мудрость",
-            EAbilityType.Charisma => "Харизма",
+            EAbilityType.Strength => LocalizationManager.Get("ui.strength"),
+            EAbilityType.Dexterity => LocalizationManager.Get("ui.dexterity"),
+            EAbilityType.Constitution => LocalizationManager.Get("ui.constitution"),
+            EAbilityType.Intelligence => LocalizationManager.Get("ui.intelligence"),
+            EAbilityType.Wisdom => LocalizationManager.Get("ui.wisdom"),
+            EAbilityType.Charisma => LocalizationManager.Get("ui.charisma"),
             _ => throw new ArgumentOutOfRangeException()
         };
 

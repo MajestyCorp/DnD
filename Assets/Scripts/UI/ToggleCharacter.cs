@@ -45,7 +45,7 @@ namespace DnD.UI
             Character = null;
             DamagedFile = file;
             labelName.text = file.FileName;
-            labelClass.text = "Повреждён — доступен экспорт исходного файла";
+            labelClass.text = LocalizationManager.Get("ui.broken");
             labelHitPoints.text = "—";
             labelLevel.text = "—";
             if (damagedIcon != null) damagedIcon.SetActive(true);
@@ -62,7 +62,7 @@ namespace DnD.UI
             if (DamagedFile != null && DamagedFile.TryReadText(out var text))
             {
                 GUIUtility.systemCopyBuffer = text;
-                JsonStorage.Notify("Исходный текст файла скопирован в буфер обмена.");
+                JsonStorage.Notify(LocalizationManager.Get("ui.copied"));
             }
         }
 
@@ -76,10 +76,10 @@ namespace DnD.UI
             SoundManager.Instance.PlayClick();
             if (DamagedFile != null)
             {
-                ConfirmPopup.Popup("Удалить повреждённый файл персонажа и его резервную копию? Перед удалением можно экспортировать исходный файл.", ConfirmDelete);
+                ConfirmPopup.Popup(LocalizationManager.Get("ui.deleteBroken"), ConfirmDelete);
                 return;
             }
-            ConfirmPopup.Popup("Вы действительно хотите удалить персонажа <b>" + Character.name + "</b>?", ConfirmDelete);
+            ConfirmPopup.Popup(LocalizationManager.Format("ui.deleteHero", Character.name), ConfirmDelete);
         }
 
         private void ConfirmDelete()
@@ -102,7 +102,7 @@ namespace DnD.UI
 
             toggleSelect.SetIsOnWithoutNotify(character.isSelected);
             labelName.text = character.name;
-            labelClass.text = character.characterClass;
+            labelClass.text = LocalizationManager.Option(character.characterClassId, character.characterClass);
             labelHitPoints.text = character.hitPoints.max.ToString();
             labelLevel.text = character.level.ToString();
 

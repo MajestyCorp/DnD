@@ -119,7 +119,7 @@ namespace DnD.UI
         {
             var instance = GetInstance();
             instance.addBehaviour = false;
-            instance.title = "уровень";
+            instance.title = LocalizationManager.Get("ui.levelAcc");
             instance.propMode = EUpdatePropMode.Level;
             instance.character = character;
             instance.callback = callback;
@@ -130,7 +130,7 @@ namespace DnD.UI
         {
             var instance = GetInstance();
             instance.addBehaviour = false;
-            instance.title = "бонус мастерства";
+            instance.title = LocalizationManager.Get("ui.profAcc");
             instance.propMode = EUpdatePropMode.MasteryBonus;
             instance.character = character;
             instance.callback = callback;
@@ -212,7 +212,7 @@ namespace DnD.UI
 
         private void Init()
         {
-            titleText.text = (addBehaviour ? "Добавить " : "Изменить ") + title;
+            titleText.text = LocalizationManager.Format(addBehaviour ? "ui.addFormat" : "ui.editFormat", title);
 
             InvalidateItems(propMode);
             InvalidateValues(propMode);
@@ -225,18 +225,18 @@ namespace DnD.UI
         {
             var modifierLabel = modifierValuePanel.Find("Label")?.GetComponent<TMP_Text>();
             if (modifierLabel != null)
-                modifierLabel.text = mode == EUpdatePropMode.Attribute ? "Бонус" : "Модификатор";
+                modifierLabel.text = mode == EUpdatePropMode.Attribute ? LocalizationManager.Get("ui.bonus") : LocalizationManager.Get("ui.modifier");
 
             var resultLabel = readOnlyValuePanel.Find("Label")?.GetComponent<TMP_Text>();
             if (resultLabel != null)
                 resultLabel.text = mode switch
                 {
-                    EUpdatePropMode.MasteryBonus => $"Итог (база +{character.StandardMasteryBonus})",
-                    EUpdatePropMode.Level => "Опыт после изменения",
-                    _ => "Текущее значение"
+                    EUpdatePropMode.MasteryBonus => LocalizationManager.Format("ui.total", character.StandardMasteryBonus),
+                    EUpdatePropMode.Level => LocalizationManager.Get("ui.xpAfter"),
+                    _ => LocalizationManager.Get("ui.current")
                 };
 
-            currentLabelText.text = mode == EUpdatePropMode.Level ? "Уровень" : "Текущее значение";
+            currentLabelText.text = mode == EUpdatePropMode.Level ? LocalizationManager.Get("ui.level") : LocalizationManager.Get("ui.current");
             changeButton.interactable = true;
 
             currentValuePanel.gameObject.SetActive(
@@ -335,7 +335,7 @@ namespace DnD.UI
                     break;
                 case EUpdatePropMode.SkillAttribute:
                     var skillAttribute = SkillValue;
-                    proficiencyLabel.text = "Владение навыком · " + skill.AbilityName;
+                    proficiencyLabel.text = LocalizationManager.Format("ui.skillProf", skill.AbilityName);
                     proficiencyToggle.SetIsOnWithoutNotify(skillAttribute.ProficiencyMultiplier > 0);
                     expertiseToggle.SetIsOnWithoutNotify(skillAttribute.proficiency == ESkillProficiency.Expertise);
                     SetInputValue(modifierValueInput, skillAttribute.modifier);
@@ -444,9 +444,9 @@ namespace DnD.UI
                 || string.IsNullOrWhiteSpace(temporaryInput.text);
 
             changeButton.interactable = currentValid && temporaryValid;
-            titleText.text = !currentValid ? "<color=#FF8888>Проверьте текущие хиты</color>"
-                : !temporaryValid ? "<color=#FF8888>Проверьте временные хиты</color>"
-                : "Изменить " + title;
+            titleText.text = !currentValid ? LocalizationManager.Get("ui.checkHP")
+                : !temporaryValid ? LocalizationManager.Get("ui.checkTemp")
+                : LocalizationManager.Format("ui.editFormat", title);
             return currentValid && temporaryValid;
         }
 

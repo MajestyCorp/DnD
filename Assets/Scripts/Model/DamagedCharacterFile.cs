@@ -26,7 +26,7 @@ namespace DnD.Model
             catch (Exception exception)
             {
                 Debug.LogError(exception);
-                JsonStorage.Notify("Не удалось прочитать исходный файл персонажа. Файл оставлен без изменений.");
+                JsonStorage.Notify(LocalizationManager.Get("ui.fileFailed"));
                 return false;
             }
         }

@@ -34,7 +34,7 @@ namespace DnD.UI.Spells
             this.onAction = onAction;
             var header = entry.Header != null;
             var text = entry.Spell?.GetText(SpellLibrary.Language);
-            titleText.text = header ? entry.Header : text?.name ?? "Заклинание отсутствует в библиотеке";
+            titleText.text = header ? entry.Header : text?.name ?? LocalizationManager.Get("ui.missingSpell");
 
             if (subtitleText != null)
             {
@@ -67,7 +67,7 @@ namespace DnD.UI.Spells
 
         protected virtual string FormatSubtitle(DnD.Model.Spells.SpellDefinition spell, DnD.Model.Spells.SpellText text)
         {
-            return (spell.level == 0 ? "Заговор" : $"{spell.level} круг") + " · " + text.school;
+            return (spell.level == 0 ? LocalizationManager.Get("ui.cantrip") : LocalizationManager.Format("ui.spellLevel", spell.level)) + " · " + text.school;
         }
 
         public void ButtonDetails()

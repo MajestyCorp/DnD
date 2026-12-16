@@ -50,7 +50,7 @@ namespace DnD.UI
             {
                 if (damagedCount != 1 || list.items.Count != 0)
                 {
-                    JsonStorage.Notify("Для экспорта исходного файла выберите только одного повреждённого персонажа. Снимите остальные отметки.");
+                    JsonStorage.Notify(LocalizationManager.Get("ui.exportError"));
                     return false;
                 }
                 if (!damaged.TryReadText(out var raw)) return false;

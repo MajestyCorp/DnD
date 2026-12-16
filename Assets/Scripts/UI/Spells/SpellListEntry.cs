@@ -20,7 +20,7 @@ namespace DnD.UI.Spells
                 .ThenBy(entry => entry.Spell?.GetText(SpellLibrary.Language).name, System.StringComparer.OrdinalIgnoreCase)
                 .GroupBy(entry => entry.Spell?.level ?? 10))
             {
-                result.Add(new SpellListEntry { Header = group.Key == 0 ? "Заговоры" : group.Key == 10 ? "Недоступные заклинания" : $"{group.Key} круг" });
+                result.Add(new SpellListEntry { Header = group.Key == 0 ? LocalizationManager.Get("ui.cantrips") : group.Key == 10 ? LocalizationManager.Get("ui.missingSpells") : LocalizationManager.Format("ui.spellLevel", group.Key) });
                 result.AddRange(group);
             }
             return result;

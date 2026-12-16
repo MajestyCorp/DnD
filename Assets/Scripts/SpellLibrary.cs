@@ -8,7 +8,7 @@ namespace DnD
     {
         private static SpellCatalog catalog;
         private static bool loaded;
-        public static string Language { get; set; } = "ru";
+        public static string Language => LocalizationManager.Language;
 
         public static SpellCatalog Catalog
         {
@@ -25,7 +25,7 @@ namespace DnD
                 catch (Exception exception)
                 {
                     Debug.LogError(exception);
-                    JsonStorage.Notify("Не удалось загрузить библиотеку заклинаний.");
+                    JsonStorage.Notify(LocalizationManager.Get("ui.spellError"));
                 }
                 return catalog;
             }
@@ -36,7 +36,6 @@ namespace DnD
         {
             loaded = false;
             catalog = null;
-            Language = "ru";
         }
     }
 }

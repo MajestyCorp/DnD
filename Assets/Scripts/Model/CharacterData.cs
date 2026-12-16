@@ -224,7 +224,7 @@ namespace DnD.Model
             catch (Exception exception)
             {
                 Debug.LogError(exception);
-                JsonStorage.Notify("Не удалось сохранить персонажа. Проверьте его данные и попробуйте ещё раз.");
+                JsonStorage.Notify(LocalizationManager.Get("ui.saveHeroFailed"));
                 return false;
             }
         }
@@ -281,7 +281,7 @@ namespace DnD.Model
             catch (Exception exception)
             {
                 Debug.LogError(exception);
-                JsonStorage.Notify("Не удалось прочитать папку персонажей. Попробуйте открыть приложение ещё раз.");
+                JsonStorage.Notify(LocalizationManager.Get("ui.folderFailed"));
             }
             return list;
         }

@@ -23,6 +23,7 @@ namespace DnD.UI.Spells
 
         private void Awake()
         {
+            LocalizationManager.OnLanguageChanged += RefreshLanguage;
             levelFilter.onValueChanged.AddListener(OnLevelChanged);
             CharacterManager.Instance.OnSetActiveCharacter += OnCharacterChanged;
         }
@@ -33,8 +34,14 @@ namespace DnD.UI.Spells
                 OnCharacterChanged(CharacterManager.Instance.ActiveCharacter);
         }
 
+        private void RefreshLanguage()
+        {
+            if (isActiveAndEnabled) Refresh();
+        }
+
         private void OnDestroy()
         {
+            LocalizationManager.OnLanguageChanged -= RefreshLanguage;
             if (levelFilter != null)
                 levelFilter.onValueChanged.RemoveListener(OnLevelChanged);
             if (CharacterManager.Instance != null)
@@ -84,9 +91,9 @@ namespace DnD.UI.Spells
             if (!levels.Contains(selectedLevel))
                 selectedLevel = AllLevels;
 
-            var labels = new List<string> { "Все круги" };
+            var labels = new List<string> { LocalizationManager.Get("ui.allLevels") };
             for (var i = 1; i < levels.Count; i++)
-                labels.Add(levels[i] == 0 ? "Заговоры" : $"{levels[i]} круг");
+                labels.Add(levels[i] == 0 ? LocalizationManager.Get("ui.cantrips") : LocalizationManager.Format("ui.spellLevel", levels[i]));
 
             levelFilter.ClearOptions();
             levelFilter.AddOptions(labels);

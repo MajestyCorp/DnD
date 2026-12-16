@@ -27,7 +27,6 @@ namespace DnD.UI.Spells
         private bool searchPending;
         private float searchAt;
 
-        private bool initialized = false;
 
         protected override void Awake()
         {
@@ -52,17 +51,14 @@ namespace DnD.UI.Spells
 
         protected void Initialize()
         {
-            if (initialized)
-                return;
-
-            var names = new List<string> { "Все" };
+            var names = new List<string> { LocalizationManager.Get("ui.all") };
             classIds.Clear();
             classIds.Add(null);
 
             if (optionsProfile != null)
                 foreach (var option in optionsProfile.Classes)
                     if (option != null)
-                        AddClass(option.id, option.displayName, names);
+                        AddClass(option.id, LocalizationManager.Option(option.id, option.displayName), names);
 
             foreach (var entry in SpellLibrary.Catalog.Data.classes)
                 AddClass(entry.id, entry.GetName(SpellLibrary.Language), names);
@@ -75,15 +71,13 @@ namespace DnD.UI.Spells
 
             if (levelFilter != null)
             {
-                var levels = new List<string> { "Все", "Заговор" };
+                var levels = new List<string> { LocalizationManager.Get("ui.all"), LocalizationManager.Get("ui.cantrip") };
                 for (var level = 1; level <= 9; level++)
-                    levels.Add($"{level} круг");
+                    levels.Add(LocalizationManager.Format("ui.spellLevel", level));
                 levelFilter.ClearOptions();
                 levelFilter.AddOptions(levels);
                 levelFilter.RefreshShownValue();
             }
-
-            initialized = true;
         }
 
         public void Open(CharacterData character, Action onChanged)
@@ -111,7 +105,7 @@ namespace DnD.UI.Spells
         {
             if (string.IsNullOrWhiteSpace(id) || classIds.Contains(id)) return;
             classIds.Add(id);
-            names.Add(string.IsNullOrWhiteSpace(name) ? "Класс персонажа" : name);
+            names.Add(string.IsNullOrWhiteSpace(name) ? LocalizationManager.Get("ui.heroClass") : name);
         }
 
         private void OnCharacterChanged(CharacterData data)
@@ -136,7 +130,7 @@ namespace DnD.UI.Spells
         private void RefreshSubclassFilter(string selectedId = null)
         {
             var classId = classIds.Count == 0 ? null : classIds[Mathf.Clamp(classFilter.value, 0, classIds.Count - 1)];
-            subclassChoice.Initialize(subclassFilter, subclassFilterPanel, classId, selectedId, "Без подкласса");
+            subclassChoice.Initialize(subclassFilter, subclassFilterPanel, classId, selectedId, LocalizationManager.Get("ui.noSubclass"));
         }
 
         private void OnLevelChanged(int index)
@@ -189,7 +183,7 @@ namespace DnD.UI.Spells
 
             listView.SetItems(entries, ToggleSelection);
             if (selectedCountText != null) 
-                selectedCountText.text = $"Выбрано: {draft.Count}";
+                selectedCountText.text = LocalizationManager.Format("ui.selected", draft.Count);
 
             emptyMessage.SetActive(found.Count == 0);
         }

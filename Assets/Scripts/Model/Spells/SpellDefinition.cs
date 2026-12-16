@@ -36,7 +36,7 @@ namespace DnD.Model.Spells
                 return english;
             foreach (var text in texts.Values)
                 if (!string.IsNullOrWhiteSpace(text?.name)) return text;
-            return new SpellText { name = "Без названия" };
+            return new SpellText { name = LocalizationManager.Get("ui.unnamed") };
         }
     }
 

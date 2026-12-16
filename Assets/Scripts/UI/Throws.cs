@@ -66,22 +66,22 @@ namespace DnD.UI
             switch(index)
             {
                 case 0:
-                    UpdatePropPopup.Popup("Силу", _data.throws.strength, _data.masteryBonus, SaveCharacter);
+                    UpdatePropPopup.Popup(LocalizationManager.Get("ui.strAcc"), _data.throws.strength, _data.masteryBonus, SaveCharacter);
                     break;
                 case 1:
-                    UpdatePropPopup.Popup("Ловкость", _data.throws.dexterity, _data.masteryBonus, SaveCharacter);
+                    UpdatePropPopup.Popup(LocalizationManager.Get("ui.dexterity"), _data.throws.dexterity, _data.masteryBonus, SaveCharacter);
                     break;
                 case 2:
-                    UpdatePropPopup.Popup("Телосложение", _data.throws.constitution, _data.masteryBonus, SaveCharacter);
+                    UpdatePropPopup.Popup(LocalizationManager.Get("ui.constitution"), _data.throws.constitution, _data.masteryBonus, SaveCharacter);
                     break;
                 case 3:
-                    UpdatePropPopup.Popup("Интеллект", _data.throws.intelligence, _data.masteryBonus, SaveCharacter);
+                    UpdatePropPopup.Popup(LocalizationManager.Get("ui.intelligence"), _data.throws.intelligence, _data.masteryBonus, SaveCharacter);
                     break;
                 case 4:
-                    UpdatePropPopup.Popup("Мудрость", _data.throws.wisdom, _data.masteryBonus, SaveCharacter);
+                    UpdatePropPopup.Popup(LocalizationManager.Get("ui.wisdom"), _data.throws.wisdom, _data.masteryBonus, SaveCharacter);
                     break;
                 case 5:
-                    UpdatePropPopup.Popup("Харизму", _data.throws.charisma, _data.masteryBonus, SaveCharacter);
+                    UpdatePropPopup.Popup(LocalizationManager.Get("ui.chaAcc"), _data.throws.charisma, _data.masteryBonus, SaveCharacter);
                     break;
             }
         }

@@ -297,7 +297,7 @@ namespace DnD.UI.Tabs
 
         private void UpdateUI()
         {
-            titleText.text = createMode ? "Создать\nэлемент" : "Изменить\nэлемент";
+            titleText.text = createMode ? LocalizationManager.Get("ui.createEntry") : LocalizationManager.Get("ui.editEntry");
 
             iconPanel.SetActive(
                 contentType == EContentType.IconTooltip

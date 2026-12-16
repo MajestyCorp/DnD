@@ -46,13 +46,13 @@ namespace DnD.UI.Inventory
         {
             return itemType switch
             {
-                EItemType.Armor => "Броня",
-                EItemType.Consumable => "Расходные материалы",
-                EItemType.Instrument => "Инструменты",
-                EItemType.Jewerly => "Украшения",
-                EItemType.Quest => "Предметы квестов",
-                EItemType.Misc => "Разное",
-                _ => "Оружие",
+                EItemType.Armor => LocalizationManager.Get("ui.armor"),
+                EItemType.Consumable => LocalizationManager.Get("ui.consumables"),
+                EItemType.Instrument => LocalizationManager.Get("ui.tools"),
+                EItemType.Jewerly => LocalizationManager.Get("ui.jewelry"),
+                EItemType.Quest => LocalizationManager.Get("ui.questItems"),
+                EItemType.Misc => LocalizationManager.Get("ui.misc"),
+                _ => LocalizationManager.Get("ui.weapons"),
             };
         }
 

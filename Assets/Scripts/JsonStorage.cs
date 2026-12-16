@@ -60,7 +60,7 @@ namespace DnD
             catch (Exception exception)
             {
                 Debug.LogError($"Save failed: {path}\n{exception}");
-                Notify("Не удалось сохранить изменения. Проверьте свободное место и попробуйте ещё раз.");
+                Notify(LocalizationManager.Get("ui.saveFailed"));
                 return false;
             }
         }
@@ -87,13 +87,13 @@ namespace DnD
                 // Preserve the damaged file and keep the good backup out of the next rotation.
                 if (File.Exists(path))
                     File.Move(path, path + ".corrupt_" + Guid.NewGuid().ToString("N"));
-                Notify("Один из файлов не удалось прочитать. Данные восстановлены из резервной копии.");
+                Notify(LocalizationManager.Get("ui.restored"));
                 return recovered;
             }
             catch (Exception exception)
             {
                 Debug.LogError($"Recovery failed: {path}\n{exception}");
-                Notify("Один из файлов не удалось загрузить. Остальные данные доступны; исходный файл сохранён.");
+                Notify(LocalizationManager.Get("ui.readFailed"));
                 return null;
             }
         }
@@ -111,7 +111,7 @@ namespace DnD
             catch (Exception exception)
             {
                 Debug.LogError($"Delete failed: {path}\n{exception}");
-                Notify("Не удалось удалить данные. Попробуйте ещё раз.");
+                Notify(LocalizationManager.Get("ui.deleteFailed"));
                 return false;
             }
         }

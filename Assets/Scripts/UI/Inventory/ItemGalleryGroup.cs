@@ -26,7 +26,8 @@ namespace DnD.UI.Inventory
                 prefab.gameObject.SetActive(false);
             }
 
-            name = title.text = group.Name;
+            name = group.Name;
+            title.text = LocalizationManager.Option(group.localizationId, group.Name);
             this.groupId = groupId;
             this.callback = callback;
 

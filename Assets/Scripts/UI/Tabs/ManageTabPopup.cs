@@ -100,7 +100,7 @@ namespace DnD.UI.Tabs
 
         private void UpdateUI()
         {
-            titleText.text = mode == EMode.Create ? "Создать\nвкладку" : "Изменить\nвкладку";
+            titleText.text = mode == EMode.Create ? LocalizationManager.Get("ui.createTab") : LocalizationManager.Get("ui.editTab");
         }
 
         private void ResetFields()

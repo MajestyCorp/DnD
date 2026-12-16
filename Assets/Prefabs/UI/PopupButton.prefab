@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8570575993744817045}
   - component: {fileID: 3822032196705551429}
   - component: {fileID: 2041951157039193358}
+  - component: {fileID: 2110000312}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -257,3 +258,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2110000312
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4045010941282769542}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edddcb6be7deb9266f258c81ef2f0a31, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::DnD.UI.LocalizedText
+  key:
