@@ -683,6 +683,7 @@ GameObject:
   - component: {fileID: 6079988254024110273}
   - component: {fileID: 4747453632005555806}
   - component: {fileID: 921883922944596043}
+  - component: {fileID: 2112000028}
   m_Layer: 5
   m_Name: Title
   m_TagString: Untagged
@@ -1006,6 +1007,7 @@ GameObject:
   - component: {fileID: 8100000000000000002}
   - component: {fileID: 8100000000000000003}
   - component: {fileID: 8100000000000000004}
+  - component: {fileID: 2112000040}
   m_Layer: 5
   m_Name: SchoolAndLevel
   m_TagString: Untagged
@@ -1295,6 +1297,7 @@ GameObject:
   - component: {fileID: 8652825424252468635}
   - component: {fileID: 8951420774809126983}
   - component: {fileID: 5611163066617332369}
+  - component: {fileID: 2112000049}
   m_Layer: 5
   m_Name: Description
   m_TagString: Untagged
@@ -1451,6 +1454,7 @@ GameObject:
   - component: {fileID: 5312976520619957301}
   - component: {fileID: 3727824284667944100}
   - component: {fileID: 3622002195147405063}
+  - component: {fileID: 2112000054}
   m_Layer: 5
   m_Name: OtherStuff
   m_TagString: Untagged
@@ -1592,3 +1596,55 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
   m_HorizontalFit: 0
   m_VerticalFit: 2
+--- !u!114 &2112000028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6041106466790247356}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac8161ec1bba4dcd971e31f2e968900c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::DnD.UI.ScalableText
+  maxPercent: 200
+--- !u!114 &2112000040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8100000000000000000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac8161ec1bba4dcd971e31f2e968900c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::DnD.UI.ScalableText
+  maxPercent: 200
+--- !u!114 &2112000049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8417217226214488073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac8161ec1bba4dcd971e31f2e968900c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::DnD.UI.ScalableText
+  maxPercent: 200
+--- !u!114 &2112000054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8656999542654065897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac8161ec1bba4dcd971e31f2e968900c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::DnD.UI.ScalableText
+  maxPercent: 200

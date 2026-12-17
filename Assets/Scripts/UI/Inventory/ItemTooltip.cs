@@ -61,6 +61,7 @@ namespace DnD.UI.Inventory
         private bool isTemplate;
         private List<EffectItem> effects = new();
         private RectTransform canvasRect;
+        private float baseWidth;
 
         private Action<Item> onDeleteCallback;
         private Action<Item> onIncCallback;
@@ -80,6 +81,10 @@ namespace DnD.UI.Inventory
 
             gameObject.SetActive(true);
 
+            // Give larger text more room before measuring the height and positioning the tooltip.
+            float scale = Mathf.Max(1f, TextScaleManager.Instance.Percent / 100f);
+            float width = Mathf.Min(baseWidth * scale, canvasRect.rect.width - 40f);
+            rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
             LayoutRebuilder.ForceRebuildLayoutImmediate(rect);
 
             PositionTooltip(target);
@@ -107,6 +112,7 @@ namespace DnD.UI.Inventory
         private void Awake()
         {
             canvasRect = canvas.GetComponent<RectTransform>();
+            baseWidth = rect.rect.width;
         }
 
         public void ButtonDelete()

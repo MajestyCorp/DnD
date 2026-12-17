@@ -408,6 +408,7 @@ GameObject:
   - component: {fileID: 4758098014759734298}
   - component: {fileID: 2234076915122331985}
   - component: {fileID: 2092059698667203729}
+  - component: {fileID: 2112000022}
   m_Layer: 5
   m_Name: Title
   m_TagString: Untagged
@@ -784,3 +785,16 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 346195749938770555, guid: 3e3df2ea05eca384497a195bcc64b21d, type: 3}
   m_PrefabInstance: {fileID: 7292523029609202667}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2112000022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3426428658074300160}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac8161ec1bba4dcd971e31f2e968900c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::DnD.UI.ScalableText
+  maxPercent: 120
