@@ -34,6 +34,8 @@ namespace DnD.Model.Inventory
         public string name;
         public int icon_group;
         public int icon_id;
+        [Newtonsoft.Json.JsonProperty(NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public string customIconId;
         public string description;
         public EItemType type = 0;
         public EItemRarity rarity = 0;
@@ -53,6 +55,7 @@ namespace DnD.Model.Inventory
             item.name = name;
             item.icon_group = icon_group;
             item.icon_id = icon_id;
+            item.customIconId = customIconId;
             item.description = description;
             item.type = type;
             item.rarity = rarity;
@@ -138,6 +141,7 @@ namespace DnD.Model.Inventory
             name = source.name;
             icon_group = source.icon_group;
             icon_id = source.icon_id;
+            customIconId = source.customIconId;
             description = source.description;
             type = source.type;
             rarity = source.rarity;

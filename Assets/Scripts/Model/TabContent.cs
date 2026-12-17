@@ -86,6 +86,8 @@ namespace DnD.Model
     {
         public int icon_group;
         public int icon_id;
+        [Newtonsoft.Json.JsonProperty(NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public string customIconId;
         public string title;
         public string description;
         public string tooltip;
@@ -105,6 +107,7 @@ namespace DnD.Model
             var clone = new IconTooltipContent();
             clone.icon_group = icon_group;
             clone.icon_id = icon_id;
+            clone.customIconId = customIconId;
             clone.title = title;
             clone.description = description;
             clone.tooltip = tooltip;

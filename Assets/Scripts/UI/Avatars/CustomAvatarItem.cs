@@ -6,6 +6,7 @@ namespace DnD.UI
 {
     public sealed class CustomAvatarItem : MonoBehaviour
     {
+        private ImageLibrary library;
         private string id;
         [SerializeField] private Button button;
         [SerializeField] private Image icon;
@@ -14,8 +15,9 @@ namespace DnD.UI
         private bool loaded;
         private bool visible;
 
-        public void Bind(string id, Action click)
+        public void Bind(ImageLibrary library, string id, Action click)
         {
+            this.library = library;
             this.id = name = id;
             button.onClick.AddListener(() =>
             {
@@ -40,7 +42,7 @@ namespace DnD.UI
                 return false;
             }
 
-            icon.sprite = CustomAvatarManager.Instance.Acquire(id);
+            icon.sprite = library.Acquire(id);
             loaded = icon.sprite != null;
             icon.enabled = loaded;
             missing.SetActive(!loaded);
@@ -55,7 +57,7 @@ namespace DnD.UI
                 icon.enabled = false;
                 icon.sprite = null;
             }
-            if (CustomAvatarManager.Instance != null) CustomAvatarManager.Instance.Release(id);
+            library.Release(id);
             loaded = false;
         }
 

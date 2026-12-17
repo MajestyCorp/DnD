@@ -17,9 +17,15 @@ namespace DnD.UI
         private readonly Vector3[] corners = new Vector3[4];
         private bool editing;
 
-        public void Build(List<string> ids, Action add, Action<string> select, Action<string> delete,
+        public void Build(ImageLibrary library, GridLayoutGroup layout, Action add, Action<string> select, Action<string> delete,
             bool startEditing = false)
         {
+            var ids = library.ListIds();
+            var grid = GetComponent<GridLayoutGroup>();
+            grid.cellSize = layout.cellSize;
+            grid.spacing = layout.spacing;
+            grid.constraint = layout.constraint;
+            grid.constraintCount = layout.constraintCount;
             editButton.onClick.AddListener(ToggleEditing);
             doneButton.onClick.AddListener(ToggleEditing);
             addButton.onClick.AddListener(() =>
@@ -31,7 +37,7 @@ namespace DnD.UI
             foreach (var id in ids)
             {
                 var tile = Instantiate(itemTemplate, itemTemplate.transform.parent);
-                tile.Bind(id, () =>
+                tile.Bind(library, id, () =>
                 {
                     if (editing) delete(id);
                     else select(id);

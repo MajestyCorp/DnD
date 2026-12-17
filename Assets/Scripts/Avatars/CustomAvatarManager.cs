@@ -8,27 +8,48 @@ namespace DnD
     public sealed class CustomAvatarManager : MonoBehaviour, IInitializer
     {
         public static CustomAvatarManager Instance { get; private set; }
-        public event Action<string> Deleted;
-
-        private AvatarStore store;
-        private readonly Dictionary<string, Sprite> cache = new();
-        private readonly Dictionary<string, int> users = new();
+        public ImageLibrary Portraits { get; private set; }
+        public ImageLibrary ItemIcons { get; private set; }
 
         public void InitializeSelf()
         {
             Instance = this;
-            store = new AvatarStore(Path.Combine(Application.persistentDataPath, "avatars"));
+            Portraits = new ImageLibrary("avatars", 512);
+            ItemIcons = new ImageLibrary("item-icons", 128);
         }
 
         public void InitializeAfter() { }
 
+        private void OnDestroy()
+        {
+            Portraits?.Dispose();
+            ItemIcons?.Dispose();
+            if (Instance == this) Instance = null;
+        }
+    }
+
+    public sealed class ImageLibrary : IDisposable
+    {
+        public int Size { get; }
+        public event Action<string> Deleted;
+
+        private readonly AvatarStore store;
+        private readonly Dictionary<string, Sprite> cache = new();
+        private readonly Dictionary<string, int> users = new();
+
+        internal ImageLibrary(string folder, int size)
+        {
+            Size = size;
+            store = new AvatarStore(Path.Combine(Application.persistentDataPath, folder), size);
+        }
+
         public List<string> ListIds() => store.ListIds();
 
-        public string Save(Texture2D portrait)
+        public string Save(Texture2D image)
         {
-            if (portrait.width != 512 || portrait.height != 512) throw new ArgumentException();
-            var png = portrait.EncodeToPNG();
-            if (png == null || png.Length == 0) throw new IOException("Cannot encode portrait.");
+            if (image.width != Size || image.height != Size) throw new ArgumentException();
+            var png = image.EncodeToPNG();
+            if (png == null || png.Length == 0) throw new IOException("Cannot encode image.");
             return store.Add(png, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
         }
 
@@ -39,7 +60,7 @@ namespace DnD
             Deleted?.Invoke(id);
         }
 
-        // Each visible avatar or gallery tile owns one reference.
+        // Each visible image owns one reference.
         public Sprite Acquire(string id)
         {
             if (string.IsNullOrEmpty(id)) return null;
@@ -57,7 +78,7 @@ namespace DnD
                 texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
                 if (!texture.LoadImage(bytes, true)) return null;
                 texture.wrapMode = TextureWrapMode.Clamp;
-                sprite = Sprite.Create(texture, new Rect(0, 0, 512, 512), new Vector2(.5f, .5f),
+                sprite = Sprite.Create(texture, new Rect(0, 0, Size, Size), new Vector2(.5f, .5f),
                     100, 0, SpriteMeshType.FullRect);
                 sprite.name = id;
                 cache.Add(id, sprite);
@@ -67,12 +88,12 @@ namespace DnD
             }
             catch (Exception e)
             {
-                Debug.LogWarning("Cannot load portrait: " + e.Message);
+                Debug.LogWarning("Cannot load image: " + e.Message);
                 return null;
             }
             finally
             {
-                if (texture != null) Destroy(texture);
+                if (texture != null) UnityEngine.Object.Destroy(texture);
             }
         }
 
@@ -86,14 +107,13 @@ namespace DnD
             if (!cache.TryGetValue(id, out var sprite)) return;
             cache.Remove(id);
             users.Remove(id);
-            Destroy(sprite.texture);
-            Destroy(sprite);
+            UnityEngine.Object.Destroy(sprite.texture);
+            UnityEngine.Object.Destroy(sprite);
         }
 
-        private void OnDestroy()
+        public void Dispose()
         {
             foreach (var id in new List<string>(cache.Keys)) Evict(id);
-            if (Instance == this) Instance = null;
         }
     }
 }

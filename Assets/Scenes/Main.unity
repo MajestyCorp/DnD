@@ -4539,6 +4539,8 @@ MonoBehaviour:
   invokeShowEvents: 0
   content: {fileID: 700350738}
   prefab: {fileID: 77503867}
+  customGroupPrefab: {fileID: 1329726046974349332, guid: adc33f9f59d892c40ab8bdf15f286a5d, type: 3}
+  crop: {fileID: 1947832503}
 --- !u!1 &85285890
 GameObject:
   m_ObjectHideFlags: 0

@@ -245,8 +245,7 @@ namespace DnD.UI.Inventory
             color.a = 1;
             titleText.color = color;
 
-            iconImage.sprite = null;
-            iconImage.sprite = profile.GetIcon(item.icon_group, item.icon_id);
+            ItemIconView.Bind(iconImage, profile, item.icon_group, item.icon_id, item.customIconId);
             rarityImage.color = item.GetRarityColor();
             descriptionText.text = item.description;
             descriptionText.transform.parent.gameObject.SetActive(!string.IsNullOrEmpty(item.description));

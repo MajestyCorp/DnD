@@ -94,8 +94,7 @@ namespace DnD.UI.Inventory
             if (item.HasRarityColor())
                 glowImage.color = item.GetRarityColor();
 
-            iconImage.sprite = null;
-            iconImage.sprite = profile.GetIcon(item.icon_group, item.icon_id);
+            ItemIconView.Bind(iconImage, profile, item.icon_group, item.icon_id, item.customIconId);
         }
 
         public void ButtonClick()

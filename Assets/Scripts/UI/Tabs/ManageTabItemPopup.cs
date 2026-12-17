@@ -58,6 +58,7 @@ namespace DnD.UI.Tabs
 
 
         private int selectedIconGroup, selectedIconId;
+        private string customIconId;
         private bool createMode;
         private DnD.Model.TabContent item;
         private EContentType contentType;
@@ -150,25 +151,7 @@ namespace DnD.UI.Tabs
 
         public void ButtonSelectIcon()
         {
-            SelectIconPopup.Popup(profile, OnIconSelected, OnIconCancelled);
-        }
-
-        private void OnIconSelected(int group, int id)
-        {
-            var icon = profile.GetIcon(group, id);
-
-            selectedIconGroup = group;
-            selectedIconId = id;
-
-            iconImage.sprite = null;
-            iconImage.sprite = icon;
-
-            iconImage.gameObject.SetActive(true);
-            defaultIconImage.SetActive(false);
-        }
-
-        private void OnIconCancelled()
-        {
+            SelectIconPopup.Popup(profile, LoadIcon);
         }
 
         private void UpdateItem(DnD.Model.TabContent item)
@@ -190,6 +173,7 @@ namespace DnD.UI.Tabs
                     var iconTooltip = item as IconTooltipContent;
                     iconTooltip.icon_group = selectedIconGroup;
                     iconTooltip.icon_id = selectedIconId;
+                    iconTooltip.customIconId = customIconId;
                     iconTooltip.title = nameInput.text;
                     iconTooltip.description = descriptionInput.text;
                     iconTooltip.tooltip = tooltipInput.text;
@@ -245,7 +229,7 @@ namespace DnD.UI.Tabs
 
                 case EContentType.IconTooltip:
                     var iconTooltipItem = item as IconTooltipContent;
-                    LoadIcon(iconTooltipItem.icon_group, iconTooltipItem.icon_id);
+                    LoadIcon(iconTooltipItem.icon_group, iconTooltipItem.icon_id, iconTooltipItem.customIconId);
 
                     nameInput.text = iconTooltipItem.title;
                     SetMultiField(descriptionInput, iconTooltipItem.description);
@@ -269,19 +253,19 @@ namespace DnD.UI.Tabs
             levelCanvasGroup.interactable = !value;
         }
 
-        private void LoadIcon(int group, int id)
+        private void LoadIcon(int group, int id, string customId)
         {
             selectedIconGroup = group;
             selectedIconId = id;
 
-            iconImage.sprite = null;
-            iconImage.sprite = profile.GetIcon(group, id);
-            iconImage.gameObject.SetActive(iconImage.sprite != null);
-            defaultIconImage.SetActive(iconImage.sprite == null);
+            customIconId = customId;
+            ItemIconView.Bind(iconImage, profile, group, id, customId, defaultIconImage);
+            iconImage.gameObject.SetActive(true);
         }
 
         private void ResetFields()
         {
+            customIconId = null;
             iconImage.gameObject.SetActive(false);
             defaultIconImage.SetActive(true);
 

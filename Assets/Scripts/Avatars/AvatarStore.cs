@@ -10,7 +10,13 @@ namespace DnD
     {
         private readonly string folder;
 
-        public AvatarStore(string folder) => this.folder = folder;
+        private readonly int size;
+
+        public AvatarStore(string folder, int size)
+        {
+            this.folder = folder;
+            this.size = size;
+        }
 
         private static bool Valid(string id)
         {
@@ -76,8 +82,8 @@ namespace DnD
             var info = new FileInfo(path);
             if (!info.Exists || info.Length < 33 || info.Length > 2 * 1024 * 1024) return null;
             var bytes = File.ReadAllBytes(path);
-            // Only decode our 512 x 512 PNGs, even if a file was replaced or damaged.
-            byte[] header = {137,80,78,71,13,10,26,10,0,0,0,13,73,72,68,82,0,0,2,0,0,0,2,0};
+            // Only decode PNGs of the expected size, even if a file was replaced or damaged.
+            byte[] header = {137,80,78,71,13,10,26,10,0,0,0,13,73,72,68,82,0,0,(byte)(size >> 8),(byte)size,0,0,(byte)(size >> 8),(byte)size};
             for (int i = 0; i < header.Length; ++i)
                 if (bytes[i] != header[i]) return null;
             return bytes;

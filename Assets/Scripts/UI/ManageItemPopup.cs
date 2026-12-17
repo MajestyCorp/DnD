@@ -62,6 +62,7 @@ namespace DnD.UI
         private Action<Item> callback;
         private int groupId;
         private int iconId;
+        private string customIconId;
         private Item targetItem;
         private bool createMode;
         private bool templateMode;
@@ -95,7 +96,7 @@ namespace DnD.UI
 
         public void ButtonSelectIcon()
         {
-            SelectIconPopup.Popup(profile, OnIconSelected, OnIconCancelled);
+            SelectIconPopup.Popup(profile, OnIconSelected);
         }
 
         public void ButtonAddEffect()
@@ -162,7 +163,7 @@ namespace DnD.UI
 
         private bool Validated()
         {
-            if (!itemIcon.gameObject.activeSelf)
+            if (createMode && (!itemIcon.gameObject.activeSelf || itemIcon.sprite == null))
                 return false;
 
             if (string.IsNullOrEmpty(nameField.text))
@@ -192,6 +193,7 @@ namespace DnD.UI
             item.description = descriptionField.text;
             item.icon_group = groupId;
             item.icon_id = iconId;
+            item.customIconId = customIconId;
             item.type = (EItemType) typeDropdown.value;
             item.rarity = (EItemRarity)rarityDropdown.value;
 
@@ -221,6 +223,7 @@ namespace DnD.UI
             item.description = descriptionField.text;
             item.icon_group = groupId;
             item.icon_id = iconId;
+            item.customIconId = customIconId;
             item.type = (EItemType)typeDropdown.value;
             item.rarity = (EItemRarity)rarityDropdown.value;
             item.weight = item.costCopper = item.costSilver = item.costGold = 0;
@@ -304,13 +307,7 @@ namespace DnD.UI
 
         private void Invalidate(Item item)
         {
-            groupId = item.icon_group;
-            iconId = item.icon_id;
-
-            itemIcon.gameObject.SetActive(true);
-            itemDefaultIcon.SetActive(false);
-            itemIcon.sprite = null;
-            itemIcon.sprite = profile.GetIcon(item.icon_group, item.icon_id);
+            OnIconSelected(item.icon_group, item.icon_id, item.customIconId);
 
             countContainer.SetActive(!templateMode && item.IsConsumable);
 
@@ -342,6 +339,7 @@ namespace DnD.UI
 
         private void ResetFields()
         {
+            customIconId = null;
             itemIcon.gameObject.SetActive(false);
             itemDefaultIcon.SetActive(true);
 
@@ -377,22 +375,13 @@ namespace DnD.UI
             }
         }
 
-        private void OnIconSelected(int group, int id)
+        private void OnIconSelected(int group, int id, string customId)
         {
-            var icon = profile.GetIcon(group, id);
-
             groupId = group;
             iconId = id;
-
-            itemIcon.sprite = null;
-            itemIcon.sprite = icon;
-
+            customIconId = customId;
+            ItemIconView.Bind(itemIcon, profile, group, id, customId, itemDefaultIcon);
             itemIcon.gameObject.SetActive(true);
-            itemDefaultIcon.SetActive(false);
-        }
-
-        private void OnIconCancelled()
-        {
         }
     }
 }

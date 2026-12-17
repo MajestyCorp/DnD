@@ -16,6 +16,7 @@ namespace DnD.UI
         [SerializeField] private Button cancelButton;
         [SerializeField] private Button applyButton;
 
+        private ImageLibrary library;
         private Texture2D source;
         private Vector2 center = new(.5f, .5f);
         private float lastDistance;
@@ -33,12 +34,13 @@ namespace DnD.UI
             applyButton.onClick.AddListener(Apply);
         }
 
-        public void Open(Texture2D texture, Action<string> onSelected)
+        public void Open(Texture2D texture, ImageLibrary destination, Action<string> onSelected)
         {
             ReleaseSource();
             center = new Vector2(.5f, .5f);
             lastDistance = 0;
             dragging = false;
+            library = destination;
             source = texture;
             source.wrapMode = TextureWrapMode.Clamp;
             source.filterMode = FilterMode.Bilinear;
@@ -73,6 +75,7 @@ namespace DnD.UI
 
         private void ReleaseSource()
         {
+            library = null;
             selected = null;
             if (source == null) return;
             preview.texture = null;
@@ -127,20 +130,21 @@ namespace DnD.UI
             if (!IsVisible) return;
             SoundManager.Instance.PlayClick();
             string id;
+            int size = library.Size;
             var previous = RenderTexture.active;
             var previousSrgb = GL.sRGBWrite;
             RenderTexture target = null;
             Texture2D portrait = null;
             try
             {
-                target = RenderTexture.GetTemporary(512, 512, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+                target = RenderTexture.GetTemporary(size, size, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
                 GL.sRGBWrite = QualitySettings.activeColorSpace == ColorSpace.Linear;
                 var crop = preview.uvRect;
                 Graphics.Blit(source, target, crop.size, crop.position);
                 RenderTexture.active = target;
-                portrait = new Texture2D(512, 512, TextureFormat.RGBA32, false);
-                portrait.ReadPixels(new Rect(0, 0, 512, 512), 0, 0, false);
-                id = CustomAvatarManager.Instance.Save(portrait);
+                portrait = new Texture2D(size, size, TextureFormat.RGBA32, false);
+                portrait.ReadPixels(new Rect(0, 0, size, size), 0, 0, false);
+                id = library.Save(portrait);
             }
             catch (Exception e)
             {

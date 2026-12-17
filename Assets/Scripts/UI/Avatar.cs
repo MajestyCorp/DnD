@@ -28,7 +28,7 @@ namespace DnD.UI
 
         private void OnEnable()
         {
-            CustomAvatarManager.Instance.Deleted += OnDeleted;
+            CustomAvatarManager.Instance.Portraits.Deleted += OnDeleted;
             RefreshImage();
         }
 
@@ -41,14 +41,14 @@ namespace DnD.UI
         {
             selectionVersion++;
             if (CustomAvatarManager.Instance != null)
-                CustomAvatarManager.Instance.Deleted -= OnDeleted;
+                CustomAvatarManager.Instance.Portraits.Deleted -= OnDeleted;
             Release();
         }
 
         private void Release()
         {
             if (acquired != null && CustomAvatarManager.Instance != null)
-                CustomAvatarManager.Instance.Release(acquired);
+                CustomAvatarManager.Instance.Portraits.Release(acquired);
             acquired = null;
         }
 
@@ -89,7 +89,7 @@ namespace DnD.UI
             {
                 if (acquired == CustomId && avatarImage.sprite != null) return;
                 Release();
-                sprite = CustomAvatarManager.Instance.Acquire(CustomId);
+                sprite = CustomAvatarManager.Instance.Portraits.Acquire(CustomId);
                 if (sprite != null) acquired = CustomId;
             }
 

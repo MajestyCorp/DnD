@@ -42,8 +42,7 @@ namespace DnD.UI.Tabs
 
         protected override void Invalidate()
         {
-            iconImage.sprite = null;
-            iconImage.sprite = profile.GetIcon(data.icon_group, data.icon_id);
+            ItemIconView.Bind(iconImage, profile, data.icon_group, data.icon_id, data.customIconId);
             name = data.title;
             titleText.text = data.title;
             descriptionText.text = data.description;
