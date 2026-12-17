@@ -35,6 +35,8 @@ namespace DnD.Model
         public bool isMale;
         public int avatarIndex;
         public int avatarGroupIndex;
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public string customAvatarId;
 
         // Основные характеристики (с модификаторами)
         public AttributeValue strength;

@@ -15,6 +15,8 @@ namespace DnD.UI
         [SerializeField]
         private ItemGalleryGroup prefab;
 
+        protected RectTransform GroupContent => content;
+
         private ItemIconsProfile profile;
         private ItemIconsProfile lastProfile = null;
 

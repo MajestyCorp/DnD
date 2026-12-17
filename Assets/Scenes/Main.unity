@@ -41492,6 +41492,7 @@ RectTransform:
   - {fileID: 1001953946}
   - {fileID: 83567217}
   - {fileID: 1222367662}
+  - {fileID: 1947832502}
   - {fileID: 2080027298}
   - {fileID: 1164252404}
   - {fileID: 1642747334}
@@ -57655,6 +57656,7 @@ GameObject:
   - component: {fileID: 1151568386}
   - component: {fileID: 2110000100}
   - component: {fileID: 2111000000}
+  - component: {fileID: 2115000001}
   m_Layer: 0
   m_Name: Bootstrap
   m_TagString: Untagged
@@ -61181,6 +61183,8 @@ MonoBehaviour:
   invokeShowEvents: 0
   content: {fileID: 1143456029}
   prefab: {fileID: 1664203740}
+  customGroupPrefab: {fileID: 1329726046974349332, guid: adc33f9f59d892c40ab8bdf15f286a5d, type: 3}
+  crop: {fileID: 1947832503}
 --- !u!1 &1224592688
 GameObject:
   m_ObjectHideFlags: 0
@@ -105500,6 +105504,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6527a91030fdba050b5dbdb7a102f0d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DnD.LocalizationManager
+--- !u!114 &2115000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1151568384}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ff8e5d60c5d43b99e1690bf81b7f8ab, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::DnD.CustomAvatarManager
 --- !u!1 &2110000101
 GameObject:
   m_ObjectHideFlags: 0
@@ -117026,6 +117042,39 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8157896381345779865}
   m_CullTransparentMesh: 1
+--- !u!1001 &1947832501
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 829696804}
+    m_Modifications:
+    - target: {fileID: 7917750627256784307, guid: 4d8c9e5e80d05944f8c73ebdb5fd3a95, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4d8c9e5e80d05944f8c73ebdb5fd3a95, type: 3}
+--- !u!224 &1947832502 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 2733043205218709196, guid: 4d8c9e5e80d05944f8c73ebdb5fd3a95, type: 3}
+  m_PrefabInstance: {fileID: 1947832501}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1947832503 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6446895179412233661, guid: 4d8c9e5e80d05944f8c73ebdb5fd3a95, type: 3}
+  m_PrefabInstance: {fileID: 1947832501}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88ba76f2f47d4704b041f5288dc111cd, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::DnD.UI.CropAvatarPopup
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

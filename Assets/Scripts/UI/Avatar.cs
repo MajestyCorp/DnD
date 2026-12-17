@@ -13,10 +13,10 @@ namespace DnD.UI
         [SerializeField] private Button selectButton;
         [SerializeField] private SelectAvatarPopup selectPopup;
 
-        public int CurrentIndex => currentIndex;
-        public int CurrentGroup => currentGroup;
-        private int currentIndex;
-        private int currentGroup;
+        public int CurrentIndex { get; private set; }
+        public int CurrentGroup { get; private set; }
+        public string CustomId { get; private set; }
+        private string acquired;
         private bool editable;
         private CharacterData hero;
         private int selectionVersion;
@@ -24,6 +24,12 @@ namespace DnD.UI
         private void Awake()
         {
             if (selectButton != null) selectButton.onClick.AddListener(ButtonSelect);
+        }
+
+        private void OnEnable()
+        {
+            CustomAvatarManager.Instance.Deleted += OnDeleted;
+            RefreshImage();
         }
 
         private void OnDestroy()
@@ -34,15 +40,34 @@ namespace DnD.UI
         private void OnDisable()
         {
             selectionVersion++;
+            if (CustomAvatarManager.Instance != null)
+                CustomAvatarManager.Instance.Deleted -= OnDeleted;
+            Release();
+        }
+
+        private void Release()
+        {
+            if (acquired != null && CustomAvatarManager.Instance != null)
+                CustomAvatarManager.Instance.Release(acquired);
+            acquired = null;
+        }
+
+        private void OnDeleted(string id)
+        {
+            if (CustomId != id) return;
+            CustomId = null;
+            CurrentGroup = CurrentIndex = -1;
+            RefreshImage();
         }
 
         public void Invalidate(CharacterData data)
         {
             selectionVersion++;
             hero = data;
-            currentGroup = data?.avatarGroupIndex ?? 0;
-            currentIndex = data?.avatarIndex ?? 0;
-            RefreshImage();
+            CurrentGroup = data?.avatarGroupIndex ?? 0;
+            CurrentIndex = data?.avatarIndex ?? 0;
+            CustomId = data?.customAvatarId;
+            if (isActiveAndEnabled) RefreshImage();
         }
 
         public void SetEditMode(bool value)
@@ -54,33 +79,52 @@ namespace DnD.UI
 
         private void RefreshImage()
         {
-            avatarImage.sprite = profile != null ? profile.GetIcon(currentGroup, currentIndex) : null;
+            Sprite sprite;
+            if (string.IsNullOrEmpty(CustomId))
+            {
+                Release();
+                sprite = profile != null ? profile.GetIcon(CurrentGroup, CurrentIndex) : null;
+            }
+            else
+            {
+                if (acquired == CustomId && avatarImage.sprite != null) return;
+                Release();
+                sprite = CustomAvatarManager.Instance.Acquire(CustomId);
+                if (sprite != null) acquired = CustomId;
+            }
+
+            avatarImage.sprite = sprite;
+            avatarImage.enabled = sprite != null;
         }
 
         public void ButtonSelect()
         {
             if (!editable || profile == null || selectPopup == null || (!isCreator && hero == null)) return;
             var version = ++selectionVersion;
-            selectPopup.Open(profile, (group, index) =>
+            selectPopup.OpenPortraits(profile, (group, index, customId) =>
             {
                 if (this == null || !isActiveAndEnabled || !editable || version != selectionVersion
-                    || profile.GetIcon(group, index) == null) return;
+                    || (customId == null && profile.GetIcon(group, index) == null)) return;
                 if (!isCreator)
                 {
                     if (!ReferenceEquals(hero, CharacterManager.Instance.ActiveCharacter)) return;
                     var previousGroup = hero.avatarGroupIndex;
                     var previousIndex = hero.avatarIndex;
+                    var previousCustom = hero.customAvatarId;
                     hero.avatarGroupIndex = group;
                     hero.avatarIndex = index;
+                    hero.customAvatarId = customId;
                     if (!hero.Save())
                     {
                         hero.avatarGroupIndex = previousGroup;
                         hero.avatarIndex = previousIndex;
+                        hero.customAvatarId = previousCustom;
                         return;
                     }
                 }
-                currentGroup = group;
-                currentIndex = index;
+                CurrentGroup = group;
+                CurrentIndex = index;
+                CustomId = customId;
                 RefreshImage();
             });
         }
