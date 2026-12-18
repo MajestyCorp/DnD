@@ -25,6 +25,23 @@ namespace DnD.UI.Tabs
             return EContentType.SpellCells;
         }
 
+        private void OnEnable()
+        {
+            levelText.RegisterDirtyLayoutCallback(FitLevel);
+            FitLevel();
+        }
+
+        private void OnDisable() => levelText.UnregisterDirtyLayoutCallback(FitLevel);
+
+        private void FitLevel()
+        {
+            float height = Mathf.Max(90f, Mathf.Ceil(levelText.preferredHeight));
+            layoutElement.minHeight = height;
+            var rect = levelText.rectTransform;
+            if (rect.sizeDelta.y != height)
+                rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
+        }
+
         private void Awake()
         {
             cellPrefab.gameObject.SetActive(false);

@@ -508,8 +508,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 20, y: -15}
-  m_SizeDelta: {x: 60, y: 60}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 90}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &7739855716604881126
 MonoBehaviour:
@@ -1029,4 +1029,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8161ec1bba4dcd971e31f2e968900c, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::DnD.UI.ScalableText
-  maxPercent: 115
+  maxPercent: 200

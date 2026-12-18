@@ -797,4 +797,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8161ec1bba4dcd971e31f2e968900c, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::DnD.UI.ScalableText
-  maxPercent: 120
+  maxPercent: 200

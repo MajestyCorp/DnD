@@ -173,11 +173,8 @@ namespace DnD.Model
                 }
             }
 
-            if (dataVersion == 0)
-            {
-                // Preserve the old skill totals: the old calculation included save-specific bonuses.
-                skills.MigrateLegacyModifiers(this);
-            }
+            if (dataVersion < 2)
+                skills.ClearInheritedProficiency(this);
             dataVersion = CurrentVersion;
             Recalculate();
         }

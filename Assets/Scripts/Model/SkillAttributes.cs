@@ -98,14 +98,14 @@ namespace DnD.Model
             }
         }
 
-        public void MigrateLegacyModifiers(CharacterData data)
+        // Before v2 a skill could mirror its saving throw. Keep the player's own modifier.
+        public void ClearInheritedProficiency(CharacterData data)
         {
             foreach (var definition in Definitions)
             {
-                var save = definition.Resolve(data).Save;
                 var skill = this[definition];
-                skill.modifier += save.modifier
-                    + ((save.master ? 1 : 0) - skill.ProficiencyMultiplier) * data.masteryBonus;
+                if (skill.proficiency == ESkillProficiency.Proficient && definition.Resolve(data).Save.master)
+                    skill.proficiency = ESkillProficiency.None;
             }
         }
 
