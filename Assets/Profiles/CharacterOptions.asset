@@ -56,3 +56,6 @@ MonoBehaviour:
     displayName: "Колдун"
   - id: wizard
     displayName: "Волшебник"
+  - id: artificer
+    displayName: "Изобретатель"
+    sources: 02000000

@@ -48,7 +48,18 @@ namespace DnD.UI
 
         private void OnEnable()
         {
+            SourceManager.Changed += RefreshSources;
             ResetForm();
+        }
+
+        private void OnDisable() => SourceManager.Changed -= RefreshSources;
+
+        private void RefreshSources()
+        {
+            var subclass = subclassChoice.SelectedId;
+            raceChoice.Initialize(raceDropdown, optionsProfile?.Races, raceChoice.Selection?.id);
+            classChoice.Initialize(classDropdown, optionsProfile?.Classes, classChoice.Selection?.id);
+            subclassChoice.Initialize(subclassDropdown, subclassPanel, classChoice.Selection?.id, subclass);
         }
 
         private void ResetForm()

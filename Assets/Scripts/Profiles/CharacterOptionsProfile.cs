@@ -10,6 +10,7 @@ namespace DnD.Profiles
         // Stable, language-independent ID. Do not change after releasing saved profiles.
         public string id;
         public string displayName;
+        public ESource[] sources;
     }
 
     [CreateAssetMenu(fileName = "CharacterOptions", menuName = "Profiles/Character Options")]

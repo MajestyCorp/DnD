@@ -20,6 +20,7 @@ namespace DnD.Model.Spells
     public class SpellDefinition
     {
         public string id;
+        public ESource[] sources;
         public int level;
         public string schoolId;
         public List<string> searchAliases = new();
@@ -44,6 +45,7 @@ namespace DnD.Model.Spells
     public class SpellClass
     {
         public string id;
+        public ESource[] sources;
         public Dictionary<string, string> names = new();
         public string GetName(string language)
         {
@@ -60,10 +62,19 @@ namespace DnD.Model.Spells
     }
 
     [Serializable]
+    public class AdditionalClassList
+    {
+        public string classId;
+        public ESource[] sources;
+        public List<string> spellIds = new();
+    }
+
+    [Serializable]
     public class SpellCatalogData
     {
         public int schemaVersion;
         public List<SpellClass> classes = new();
+        public List<AdditionalClassList> additionalClassLists = new();
         public List<SpellSubclassList> subclassLists = new();
         public List<SpellDefinition> spells = new();
     }

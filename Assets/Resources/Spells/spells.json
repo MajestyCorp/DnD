@@ -64,6 +64,49 @@
         "en": "Wizard",
         "sr": "Čarobnjak"
       }
+    },
+    {
+      "id": "barbarian",
+      "names": {
+        "ru": "Варвар",
+        "en": "Barbarian",
+        "sr": "Varvarin"
+      }
+    },
+    {
+      "id": "fighter",
+      "names": {
+        "ru": "Воин",
+        "en": "Fighter",
+        "sr": "Ratnik"
+      }
+    },
+    {
+      "id": "monk",
+      "names": {
+        "ru": "Монах",
+        "en": "Monk",
+        "sr": "Monah"
+      }
+    },
+    {
+      "id": "rogue",
+      "names": {
+        "ru": "Плут",
+        "en": "Rogue",
+        "sr": "Odmetnik"
+      }
+    },
+    {
+      "id": "artificer",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Изобретатель",
+        "en": "Artificer",
+        "sr": "Izumitelj"
+      }
     }
   ],
   "subclassLists": [
@@ -216,6 +259,7 @@
     },
     {
       "id": "cleric.forgedomain",
+      "sources": ["XGTE"],
       "classId": "cleric",
       "names": {
         "ru": "Домен Кузни",
@@ -237,6 +281,7 @@
     },
     {
       "id": "cleric.gravedomain",
+      "sources": ["XGTE"],
       "classId": "cleric",
       "names": {
         "ru": "Домен Упокоения",
@@ -473,11 +518,12 @@
     },
     {
       "id": "paladin.3",
+      "sources": ["XGTE"],
       "classId": "paladin",
       "names": {
-        "ru": "3",
-        "en": "3",
-        "sr": "3"
+        "ru": "Клятва искупления",
+        "en": "Oath of Redemption",
+        "sr": "Zakletva iskupljenja"
       },
       "spellIds": [
         "spell.sanctuary",
@@ -494,11 +540,12 @@
     },
     {
       "id": "paladin.4",
+      "sources": ["XGTE"],
       "classId": "paladin",
       "names": {
-        "ru": "4",
-        "en": "4",
-        "sr": "4"
+        "ru": "Клятва покорения",
+        "en": "Oath of Conquest",
+        "sr": "Zakletva osvajanja"
       },
       "spellIds": [
         "spell.armor-of-agathys",
@@ -515,11 +562,12 @@
     },
     {
       "id": "ranger.0",
+      "sources": ["XGTE"],
       "classId": "ranger",
       "names": {
-        "ru": "0",
-        "en": "0",
-        "sr": "0"
+        "ru": "Странник горизонта",
+        "en": "Horizon Walker",
+        "sr": "Šetač horizontom"
       },
       "spellIds": [
         "spell.protection-from-evil-and-good",
@@ -531,11 +579,12 @@
     },
     {
       "id": "ranger.1",
+      "sources": ["XGTE"],
       "classId": "ranger",
       "names": {
-        "ru": "1",
-        "en": "1",
-        "sr": "1"
+        "ru": "Сумрачный охотник",
+        "en": "Gloom Stalker",
+        "sr": "Lovac iz senke"
       },
       "spellIds": [
         "spell.disguise-self",
@@ -547,11 +596,12 @@
     },
     {
       "id": "ranger.2",
+      "sources": ["XGTE"],
       "classId": "ranger",
       "names": {
-        "ru": "2",
-        "en": "2",
-        "sr": "2"
+        "ru": "Убийца монстров",
+        "en": "Monster Slayer",
+        "sr": "Ubica čudovišta"
       },
       "spellIds": [
         "spell.protection-from-evil-and-good",
@@ -563,11 +613,12 @@
     },
     {
       "id": "sorcerer.0",
+      "sources": ["XGTE"],
       "classId": "sorcerer",
       "names": {
-        "ru": "0",
-        "en": "0",
-        "sr": "0"
+        "ru": "Божественная душа",
+        "en": "Divine Soul",
+        "sr": "Božanska duša"
       },
       "spellIds": [
         "spell.cure-wounds",
@@ -642,11 +693,12 @@
     },
     {
       "id": "warlock.3",
+      "sources": ["XGTE"],
       "classId": "warlock",
       "names": {
-        "ru": "3",
-        "en": "3",
-        "sr": "3"
+        "ru": "Ведьмовской клинок",
+        "en": "The Hexblade",
+        "sr": "Ukleta oštrica"
       },
       "spellIds": [
         "spell.shield",
@@ -663,11 +715,12 @@
     },
     {
       "id": "warlock.4",
+      "sources": ["XGTE"],
       "classId": "warlock",
       "names": {
-        "ru": "4",
-        "en": "4",
-        "sr": "4"
+        "ru": "Небожитель",
+        "en": "The Celestial",
+        "sr": "Nebesnik"
       },
       "spellIds": [
         "spell.cure-wounds",
@@ -680,6 +733,894 @@
         "spell.wall-of-fire",
         "spell.flame-strike",
         "spell.greater-restoration"
+      ]
+    },
+    {
+      "id": "artificer.alchemist",
+      "classId": "artificer",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Алхимик",
+        "en": "Alchemist",
+        "sr": "Alhemičar"
+      },
+      "spellIds": [
+        "spell.healing-word",
+        "spell.ray-of-sickness",
+        "spell.flaming-sphere",
+        "spell.melf-s-acid-arrow",
+        "spell.gaseous-form",
+        "spell.mass-healing-word",
+        "spell.blight",
+        "spell.death-ward",
+        "spell.cloudkill",
+        "spell.raise-dead"
+      ]
+    },
+    {
+      "id": "artificer.armorer",
+      "classId": "artificer",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Бронник",
+        "en": "Armorer",
+        "sr": "Oklopar"
+      },
+      "spellIds": [
+        "spell.magic-missile",
+        "spell.thunderwave",
+        "spell.mirror-image",
+        "spell.shatter",
+        "spell.hypnotic-pattern",
+        "spell.lightning-bolt",
+        "spell.fire-shield",
+        "spell.greater-invisibility",
+        "spell.passwall",
+        "spell.wall-of-force"
+      ]
+    },
+    {
+      "id": "artificer.artillerist",
+      "classId": "artificer",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Артиллерист",
+        "en": "Artillerist",
+        "sr": "Artiljerac"
+      },
+      "spellIds": [
+        "spell.shield",
+        "spell.thunderwave",
+        "spell.scorching-ray",
+        "spell.shatter",
+        "spell.fireball",
+        "spell.wind-wall",
+        "spell.ice-storm",
+        "spell.wall-of-fire",
+        "spell.cone-of-cold",
+        "spell.wall-of-force"
+      ]
+    },
+    {
+      "id": "artificer.battlesmith",
+      "classId": "artificer",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Боевой кузнец",
+        "en": "Battle Smith",
+        "sr": "Borbeni kovač"
+      },
+      "spellIds": [
+        "spell.heroism",
+        "spell.shield",
+        "spell.branding-smite",
+        "spell.warding-bond",
+        "spell.aura-of-vitality",
+        "spell.conjure-barrage",
+        "spell.aura-of-purity",
+        "spell.fire-shield",
+        "spell.banishing-smite",
+        "spell.mass-cure-wounds"
+      ]
+    },
+    {
+      "id": "barbarian.beast",
+      "classId": "barbarian",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Путь зверя",
+        "en": "Path of the Beast",
+        "sr": "Put zveri"
+      },
+      "spellIds": []
+    },
+    {
+      "id": "barbarian.wildmagic",
+      "classId": "barbarian",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Путь дикой магии",
+        "en": "Path of Wild Magic",
+        "sr": "Put divlje magije"
+      },
+      "spellIds": []
+    },
+    {
+      "id": "bard.creation",
+      "classId": "bard",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Коллегия творения",
+        "en": "College of Creation",
+        "sr": "Koledž stvaranja"
+      },
+      "spellIds": []
+    },
+    {
+      "id": "bard.eloquence",
+      "classId": "bard",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Коллегия красноречия",
+        "en": "College of Eloquence",
+        "sr": "Koledž rečitosti"
+      },
+      "spellIds": []
+    },
+    {
+      "id": "cleric.order",
+      "classId": "cleric",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Домен порядка",
+        "en": "Order Domain",
+        "sr": "Domen reda"
+      },
+      "spellIds": [
+        "spell.command",
+        "spell.heroism",
+        "spell.hold-person",
+        "spell.zone-of-truth",
+        "spell.mass-healing-word",
+        "spell.slow",
+        "spell.compulsion",
+        "spell.locate-creature",
+        "spell.commune",
+        "spell.dominate-person"
+      ]
+    },
+    {
+      "id": "cleric.peace",
+      "classId": "cleric",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Домен мира",
+        "en": "Peace Domain",
+        "sr": "Domen mira"
+      },
+      "spellIds": [
+        "spell.heroism",
+        "spell.sanctuary",
+        "spell.aid",
+        "spell.warding-bond",
+        "spell.beacon-of-hope",
+        "spell.sending",
+        "spell.aura-of-purity",
+        "spell.otiluke-s-resilient-sphere",
+        "spell.greater-restoration",
+        "spell.rary-s-telepathic-bond"
+      ]
+    },
+    {
+      "id": "cleric.twilight",
+      "classId": "cleric",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Домен сумрака",
+        "en": "Twilight Domain",
+        "sr": "Domen sumraka"
+      },
+      "spellIds": [
+        "spell.faerie-fire",
+        "spell.sleep",
+        "spell.moonbeam",
+        "spell.see-invisibility",
+        "spell.aura-of-vitality",
+        "spell.leomund-s-tiny-hut",
+        "spell.aura-of-life",
+        "spell.greater-invisibility",
+        "spell.circle-of-power",
+        "spell.mislead"
+      ]
+    },
+    {
+      "id": "druid.spores",
+      "classId": "druid",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Круг спор",
+        "en": "Circle of Spores",
+        "sr": "Krug spora"
+      },
+      "spellIds": [
+        "spell.chill-touch",
+        "spell.blindness-deafness",
+        "spell.gentle-repose",
+        "spell.animate-dead",
+        "spell.gaseous-form",
+        "spell.blight",
+        "spell.confusion",
+        "spell.cloudkill",
+        "spell.contagion"
+      ]
+    },
+    {
+      "id": "druid.stars",
+      "classId": "druid",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Круг звёзд",
+        "en": "Circle of Stars",
+        "sr": "Krug zvezda"
+      },
+      "spellIds": [
+        "spell.guidance",
+        "spell.guiding-bolt"
+      ]
+    },
+    {
+      "id": "druid.wildfire",
+      "classId": "druid",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Круг дикого пламени",
+        "en": "Circle of Wildfire",
+        "sr": "Krug divljeg plamena"
+      },
+      "spellIds": [
+        "spell.burning-hands",
+        "spell.cure-wounds",
+        "spell.flaming-sphere",
+        "spell.scorching-ray",
+        "spell.plant-growth",
+        "spell.revivify",
+        "spell.aura-of-life",
+        "spell.fire-shield",
+        "spell.flame-strike",
+        "spell.mass-cure-wounds"
+      ]
+    },
+    {
+      "id": "fighter.psiwarrior",
+      "classId": "fighter",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Пси-воин",
+        "en": "Psi Warrior",
+        "sr": "Psi ratnik"
+      },
+      "spellIds": []
+    },
+    {
+      "id": "fighter.runeknight",
+      "classId": "fighter",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Рунный рыцарь",
+        "en": "Rune Knight",
+        "sr": "Vitez runa"
+      },
+      "spellIds": []
+    },
+    {
+      "id": "monk.mercy",
+      "classId": "monk",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Путь милосердия",
+        "en": "Way of Mercy",
+        "sr": "Put milosrđa"
+      },
+      "spellIds": []
+    },
+    {
+      "id": "monk.astralself",
+      "classId": "monk",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Путь астрального «я»",
+        "en": "Way of the Astral Self",
+        "sr": "Put astralnog sopstva"
+      },
+      "spellIds": []
+    },
+    {
+      "id": "paladin.glory",
+      "classId": "paladin",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Клятва славы",
+        "en": "Oath of Glory",
+        "sr": "Zakletva slave"
+      },
+      "spellIds": [
+        "spell.guiding-bolt",
+        "spell.heroism",
+        "spell.enhance-ability",
+        "spell.magic-weapon",
+        "spell.haste",
+        "spell.protection-from-energy",
+        "spell.compulsion",
+        "spell.freedom-of-movement",
+        "spell.commune",
+        "spell.flame-strike"
+      ]
+    },
+    {
+      "id": "paladin.watchers",
+      "classId": "paladin",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Клятва смотрителей",
+        "en": "Oath of the Watchers",
+        "sr": "Zakletva stražara"
+      },
+      "spellIds": [
+        "spell.alarm",
+        "spell.detect-magic",
+        "spell.moonbeam",
+        "spell.see-invisibility",
+        "spell.counterspell",
+        "spell.nondetection",
+        "spell.aura-of-purity",
+        "spell.banishment",
+        "spell.hold-monster",
+        "spell.scrying"
+      ]
+    },
+    {
+      "id": "ranger.feywanderer",
+      "classId": "ranger",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Странник фей",
+        "en": "Fey Wanderer",
+        "sr": "Vilinski lutalica"
+      },
+      "spellIds": [
+        "spell.charm-person",
+        "spell.misty-step",
+        "spell.dispel-magic",
+        "spell.dimension-door",
+        "spell.mislead"
+      ]
+    },
+    {
+      "id": "ranger.swarmkeeper",
+      "classId": "ranger",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Хранитель роя",
+        "en": "Swarmkeeper",
+        "sr": "Čuvar roja"
+      },
+      "spellIds": [
+        "spell.mage-hand",
+        "spell.faerie-fire",
+        "spell.web",
+        "spell.gaseous-form",
+        "spell.arcane-eye",
+        "spell.insect-plague"
+      ]
+    },
+    {
+      "id": "rogue.phantom",
+      "classId": "rogue",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Фантом",
+        "en": "Phantom",
+        "sr": "Fantom"
+      },
+      "spellIds": []
+    },
+    {
+      "id": "rogue.soulknife",
+      "classId": "rogue",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Клинок души",
+        "en": "Soulknife",
+        "sr": "Sečivo duše"
+      },
+      "spellIds": []
+    },
+    {
+      "id": "sorcerer.aberrantmind",
+      "classId": "sorcerer",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Аберрантный разум",
+        "en": "Aberrant Mind",
+        "sr": "Aberantni um"
+      },
+      "spellIds": [
+        "spell.arms-of-hadar",
+        "spell.dissonant-whispers",
+        "spell.mind-sliver",
+        "spell.calm-emotions",
+        "spell.detect-thoughts",
+        "spell.hunger-of-hadar",
+        "spell.sending",
+        "spell.evard-s-black-tentacles",
+        "spell.summon-aberration",
+        "spell.rary-s-telepathic-bond",
+        "spell.telekinesis"
+      ]
+    },
+    {
+      "id": "sorcerer.clockwork",
+      "classId": "sorcerer",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Заводная душа",
+        "en": "Clockwork Soul",
+        "sr": "Mehanička duša"
+      },
+      "spellIds": [
+        "spell.alarm",
+        "spell.protection-from-evil-and-good",
+        "spell.aid",
+        "spell.lesser-restoration",
+        "spell.dispel-magic",
+        "spell.protection-from-energy",
+        "spell.freedom-of-movement",
+        "spell.summon-construct",
+        "spell.greater-restoration",
+        "spell.wall-of-force"
+      ]
+    },
+    {
+      "id": "warlock.fathomless",
+      "classId": "warlock",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Бездонный",
+        "en": "The Fathomless",
+        "sr": "Bezdan"
+      },
+      "spellIds": [
+        "spell.create-or-destroy-water",
+        "spell.thunderwave",
+        "spell.gust-of-wind",
+        "spell.silence",
+        "spell.lightning-bolt",
+        "spell.sleet-storm",
+        "spell.control-water",
+        "spell.summon-elemental",
+        "spell.bigby-s-hand",
+        "spell.cone-of-cold"
+      ]
+    },
+    {
+      "id": "wizard.bladesinging",
+      "classId": "wizard",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Песнь клинка",
+        "en": "Bladesinging",
+        "sr": "Pesma sečiva"
+      },
+      "spellIds": []
+    },
+    {
+      "id": "wizard.scribes",
+      "classId": "wizard",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Орден писцов",
+        "en": "Order of Scribes",
+        "sr": "Red pisara"
+      },
+      "spellIds": []
+    },
+    {
+      "id": "warlock.genie.dao",
+      "classId": "warlock",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Гений (Дао)",
+        "en": "The Genie (Dao)",
+        "sr": "Duh (Dao)"
+      },
+      "spellIds": [
+        "spell.detect-evil-and-good",
+        "spell.phantasmal-force",
+        "spell.create-food-and-water",
+        "spell.phantasmal-killer",
+        "spell.creation",
+        "spell.wish",
+        "spell.sanctuary",
+        "spell.spike-growth",
+        "spell.meld-into-stone",
+        "spell.stone-shape",
+        "spell.wall-of-stone"
+      ]
+    },
+    {
+      "id": "warlock.genie.djinni",
+      "classId": "warlock",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Гений (Джинн)",
+        "en": "The Genie (Djinni)",
+        "sr": "Duh (Džin)"
+      },
+      "spellIds": [
+        "spell.detect-evil-and-good",
+        "spell.phantasmal-force",
+        "spell.create-food-and-water",
+        "spell.phantasmal-killer",
+        "spell.creation",
+        "spell.wish",
+        "spell.thunderwave",
+        "spell.gust-of-wind",
+        "spell.wind-wall",
+        "spell.greater-invisibility",
+        "spell.seeming"
+      ]
+    },
+    {
+      "id": "warlock.genie.efreeti",
+      "classId": "warlock",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Гений (Ифрит)",
+        "en": "The Genie (Efreeti)",
+        "sr": "Duh (Ifrit)"
+      },
+      "spellIds": [
+        "spell.detect-evil-and-good",
+        "spell.phantasmal-force",
+        "spell.create-food-and-water",
+        "spell.phantasmal-killer",
+        "spell.creation",
+        "spell.wish",
+        "spell.burning-hands",
+        "spell.scorching-ray",
+        "spell.fireball",
+        "spell.fire-shield",
+        "spell.flame-strike"
+      ]
+    },
+    {
+      "id": "warlock.genie.marid",
+      "classId": "warlock",
+      "sources": [
+        "TCOE"
+      ],
+      "names": {
+        "ru": "Гений (Марид)",
+        "en": "The Genie (Marid)",
+        "sr": "Duh (Marid)"
+      },
+      "spellIds": [
+        "spell.detect-evil-and-good",
+        "spell.phantasmal-force",
+        "spell.create-food-and-water",
+        "spell.phantasmal-killer",
+        "spell.creation",
+        "spell.wish",
+        "spell.fog-cloud",
+        "spell.blur",
+        "spell.sleet-storm",
+        "spell.control-water",
+        "spell.cone-of-cold"
+      ]
+    }
+  ],
+  "additionalClassLists": [
+    {
+      "classId": "bard",
+      "sources": [
+        "TCOE"
+      ],
+      "spellIds": [
+        "spell.aid",
+        "spell.antipathy-sympathy",
+        "spell.color-spray",
+        "spell.command",
+        "spell.enlarge-reduce",
+        "spell.heroes-feast",
+        "spell.mass-healing-word",
+        "spell.mirror-image",
+        "spell.phantasmal-killer",
+        "spell.prismatic-wall",
+        "spell.rary-s-telepathic-bond",
+        "spell.slow"
+      ]
+    },
+    {
+      "classId": "cleric",
+      "sources": [
+        "TCOE"
+      ],
+      "spellIds": [
+        "spell.aura-of-life",
+        "spell.aura-of-purity",
+        "spell.aura-of-vitality",
+        "spell.power-word-heal",
+        "spell.sunbeam",
+        "spell.sunburst"
+      ]
+    },
+    {
+      "classId": "druid",
+      "sources": [
+        "TCOE"
+      ],
+      "spellIds": [
+        "spell.augury",
+        "spell.aura-of-vitality",
+        "spell.cone-of-cold",
+        "spell.continual-flame",
+        "spell.divination",
+        "spell.elemental-weapon",
+        "spell.enlarge-reduce",
+        "spell.fire-shield",
+        "spell.flesh-to-stone",
+        "spell.incendiary-cloud",
+        "spell.protection-from-evil-and-good",
+        "spell.revivify",
+        "spell.symbol"
+      ]
+    },
+    {
+      "classId": "paladin",
+      "sources": [
+        "TCOE"
+      ],
+      "spellIds": [
+        "spell.gentle-repose",
+        "spell.prayer-of-healing",
+        "spell.warding-bond"
+      ]
+    },
+    {
+      "classId": "ranger",
+      "sources": [
+        "TCOE"
+      ],
+      "spellIds": [
+        "spell.aid",
+        "spell.dominate-beast",
+        "spell.elemental-weapon",
+        "spell.enhance-ability",
+        "spell.entangle",
+        "spell.greater-restoration",
+        "spell.gust-of-wind",
+        "spell.magic-weapon",
+        "spell.meld-into-stone",
+        "spell.revivify",
+        "spell.searing-smite"
+      ]
+    },
+    {
+      "classId": "sorcerer",
+      "sources": [
+        "TCOE"
+      ],
+      "spellIds": [
+        "spell.bigby-s-hand",
+        "spell.demiplane",
+        "spell.fire-shield",
+        "spell.flame-blade",
+        "spell.flaming-sphere",
+        "spell.flesh-to-stone",
+        "spell.grease",
+        "spell.magic-weapon",
+        "spell.otiluke-s-freezing-sphere",
+        "spell.vampiric-touch"
+      ]
+    },
+    {
+      "classId": "warlock",
+      "sources": [
+        "TCOE"
+      ],
+      "spellIds": [
+        "spell.gate",
+        "spell.mislead",
+        "spell.planar-binding",
+        "spell.teleportation-circle",
+        "spell.weird"
+      ]
+    },
+    {
+      "classId": "wizard",
+      "sources": [
+        "TCOE"
+      ],
+      "spellIds": [
+        "spell.augury",
+        "spell.divination",
+        "spell.enhance-ability",
+        "spell.speak-with-dead"
+      ]
+    },
+    {
+      "classId": "artificer",
+      "sources": [
+        "TCOE"
+      ],
+      "spellIds": [
+        "spell.acid-splash",
+        "spell.create-bonfire",
+        "spell.dancing-lights",
+        "spell.fire-bolt",
+        "spell.frostbite",
+        "spell.guidance",
+        "spell.light",
+        "spell.mage-hand",
+        "spell.magic-stone",
+        "spell.mending",
+        "spell.message",
+        "spell.poison-spray",
+        "spell.prestidigitation",
+        "spell.ray-of-frost",
+        "spell.resistance",
+        "spell.shocking-grasp",
+        "spell.spare-the-dying",
+        "spell.thorn-whip",
+        "spell.thunderclap",
+        "spell.absorb-elements",
+        "spell.alarm",
+        "spell.catapult",
+        "spell.cure-wounds",
+        "spell.detect-magic",
+        "spell.disguise-self",
+        "spell.expeditious-retreat",
+        "spell.faerie-fire",
+        "spell.false-life",
+        "spell.feather-fall",
+        "spell.grease",
+        "spell.identify",
+        "spell.jump",
+        "spell.longstrider",
+        "spell.purify-food-and-drink",
+        "spell.sanctuary",
+        "spell.snare",
+        "spell.aid",
+        "spell.alter-self",
+        "spell.arcane-lock",
+        "spell.blur",
+        "spell.continual-flame",
+        "spell.darkvision",
+        "spell.enhance-ability",
+        "spell.enlarge-reduce",
+        "spell.heat-metal",
+        "spell.invisibility",
+        "spell.lesser-restoration",
+        "spell.levitate",
+        "spell.magic-mouth",
+        "spell.magic-weapon",
+        "spell.protection-from-poison",
+        "spell.pyrotechnics",
+        "spell.rope-trick",
+        "spell.see-invisibility",
+        "spell.skywrite",
+        "spell.spider-climb",
+        "spell.web",
+        "spell.blink",
+        "spell.catnap",
+        "spell.create-food-and-water",
+        "spell.dispel-magic",
+        "spell.elemental-weapon",
+        "spell.flame-arrows",
+        "spell.fly",
+        "spell.glyph-of-warding",
+        "spell.haste",
+        "spell.protection-from-energy",
+        "spell.revivify",
+        "spell.tiny-servant",
+        "spell.water-breathing",
+        "spell.water-walk",
+        "spell.arcane-eye",
+        "spell.elemental-bane",
+        "spell.fabricate",
+        "spell.freedom-of-movement",
+        "spell.leomund-s-secret-chest",
+        "spell.mordenkainen-s-faithful-hound",
+        "spell.mordenkainen-s-private-sanctum",
+        "spell.otiluke-s-resilient-sphere",
+        "spell.stone-shape",
+        "spell.stoneskin",
+        "spell.animate-objects",
+        "spell.bigby-s-hand",
+        "spell.creation",
+        "spell.greater-restoration",
+        "spell.skill-empowerment",
+        "spell.transmute-rock",
+        "spell.wall-of-stone",
+        "spell.booming-blade",
+        "spell.green-flame-blade",
+        "spell.lightning-lure",
+        "spell.sword-burst",
+        "spell.kinetic-jaunt",
+        "spell.vortex-warp"
+      ]
+    },
+    {
+      "classId": "warlock",
+      "sources": [
+        "TCOE"
+      ],
+      "spellIds": [
+        "spell.sword-burst"
       ]
     }
   ],
@@ -697,7 +1638,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -750,7 +1691,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -853,7 +1794,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -2303,7 +3244,7 @@
         "ranger"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -2961,7 +3902,7 @@
         "druid"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -3002,6 +3943,7 @@
     {
       "id": "spell.booming-blade",
       "searchAliases": [
+        "Гулкий клинок",
         "BOOMING BLADE",
         "Громовой Клинок"
       ],
@@ -3013,40 +3955,41 @@
         "wizard"
       ],
       "sources": [
-        "SCAG"
+        "SCAG",
+        "TCOE"
       ],
       "ritual": false,
       "concentration": false,
       "texts": {
         "ru": {
-          "name": "Громовой Клинок",
-          "school": "Проявление",
+          "name": "Громовой клинок",
+          "school": "Воплощение",
           "castingTime": "1 действие",
-          "range": "5 футов",
-          "components": "В, М",
-          "materials": "любое оружие",
+          "range": "На себя (радиус 5 футов)",
+          "components": "С, М",
+          "materials": "Рукопашное оружие ценой от 1 см",
           "duration": "1 раунд",
-          "description": "Как часть действия, используемого для произнесения этого заклинания, вы должны сделать рукопашную атаку оружием по одному из существ в радиусе действия заклинания или заклинание провалится.\nПри попадании, цель получает нормальный урон от атаки и оказывается окутанной громовой энергией до начала вашего следующего хода. Если существо по собственной воле передвинется до того момента, оно немедленно получает 1к8 урона звуком, и заклинание заканчивается.\n Урон заклинания растёт с повышением вашего уровня. На 5м уровне рукопашная атака наносит дополнительно 1к8 урона звуком по цели и урон при передвижении возрастает до 2к8. Обе кости урона возрастают на 1к8 на 11м и на 17м уровнях."
+          "description": "Атакуйте оружием существо в 5 футах. При попадании нанесите обычный урон. Если до начала вашего следующего хода цель добровольно пройдёт хотя бы 5 футов, она получит 1к8 урона звуком и эффект закончится. На уровнях 5, 11 и 17 прибавляйте по 1к8 звуком и к удару, и к урону за движение."
         },
         "en": {
-          "name": "BOOMING BLADE",
+          "name": "Booming Blade",
           "school": "Evocation",
           "castingTime": "1 action",
-          "range": "5 feet",
-          "components": "V, M",
-          "materials": "weapon",
+          "range": "Self (5-foot radius)",
+          "components": "S, M",
+          "materials": "Melee weapon worth at least 1 sp",
           "duration": "1 round",
-          "description": "As part of the action used to cast this spell, you must make a melee attack with a weapon against one creature within the spell's range, otherwise the spell fails. On a hit, the target suffers the attack's normal effects, and it becomes sheathed in booming energy until the start of your next turn. If the target willingly moves before then, it immediately takes 1d8 thunder damage, and the spell ends.\n This spell's damage increases when you reach higher levels. At 5th level, the melee attack deals an extra 1d8 thunder damage to the target, and the damage the target takes for moving increases to 2d8. Both damage rolls increase by 1d8 at 11th level and 17th level."
+          "description": "Strike a creature within 5 ft with the weapon. On a hit, resolve normal damage. If the target willingly moves at least 5 ft before your next turn starts, it takes 1d8 thunder damage and the effect ends. At levels 5, 11 and 17 add 1d8 thunder to both the hit and the movement damage."
         },
         "sr": {
           "name": "Gromovito sečivo",
           "school": "Evokacija",
           "castingTime": "1 akcija",
-          "range": "5 stopa",
-          "components": "V, M",
-          "materials": "Oružje",
+          "range": "Na sebe (poluprečnik 5 stopa)",
+          "components": "S, M",
+          "materials": "Oružje za blisku borbu vredno bar 1 srebrnjak",
           "duration": "1 runda",
-          "description": "Kao deo akcije bacanja ove čarolije morate oružjem napasti izbliza jedno stvorenje u dometu ili čarolija ne uspeva. Pri pogotku meta trpi uobičajene efekte napada i do početka vašeg sledećeg poteza obavija je gromovita energija. Ako se pre toga svojevoljno pomeri, odmah trpi 1d8 štete od grmljavine i čarolija prestaje.\nNa 5. nivou napad izbliza nanosi dodatnih 1d8 štete od grmljavine, a šteta pri kretanju raste na 2d8. Obe vrednosti rastu za po 1d8 na 11. i 17. nivou."
+          "description": "Napadnite oružjem metu na najviše 5 stopa. Pogodak nanosi redovnu štetu. Ako se meta svojevoljno pomeri bar 5 stopa pre početka vašeg sledećeg poteza, trpi 1d8 gromovne štete i efekat prestaje. Na nivoima 5, 11 i 17 dodajte po 1d8 gromovne štete i pogotku i kretanju."
         }
       }
     },
@@ -3314,7 +4257,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -5327,7 +6270,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -5481,7 +6424,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -5634,7 +6577,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -7759,7 +8702,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -7812,7 +8755,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -7865,7 +8808,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -8017,7 +8960,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -8524,7 +9467,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -9793,7 +10736,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -10403,7 +11346,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -11213,40 +12156,41 @@
         "wizard"
       ],
       "sources": [
-        "SCAG"
+        "SCAG",
+        "TCOE"
       ],
       "ritual": false,
       "concentration": false,
       "texts": {
         "ru": {
-          "name": "Клинок Зеленого Пламени",
-          "school": "Проявление",
+          "name": "Клинок зелёного пламени",
+          "school": "Воплощение",
           "castingTime": "1 действие",
-          "range": "5 футов",
-          "components": "В, М",
-          "materials": "любое оружие",
+          "range": "На себя (радиус 5 футов)",
+          "components": "С, М",
+          "materials": "Рукопашное оружие ценой от 1 см",
           "duration": "Мгновенно",
-          "description": "Как часть действия, используемого для произнесения этого заклинания вы должны сделать рукопашную атаку оружием по одному из существ в радиусе действия заклинания или заклинание провалится.\nПри попадании, цель получает нормальный урон от атаки и зеленый огонь прыгает с цели на другое существо, по вашему выбору, которое вы можете видеть на расстоянии 5 футов от первого. Второе существо получает урон огнём, равный вашему модификатору базовой характеристики.\n Урон заклинания растёт с повышением вашего уровня. На 5м уровне рукопашная атака наносит дополнительно 1к8 урона огнём по цели и урон по второму существу возрастает до 1к8 + модификатор базовой характеристики. Оба урона ещё возрастают на 1к8 на 11м и на 17м уровнях."
+          "description": "Атакуйте оружием существо в 5 футах. При попадании в дополнение к обычному эффекту можно обжечь другое видимое существо в 5 футах от цели. Урон огнём равен модификатору заклинательной характеристики. На уровнях 5, 11 и 17 добавляйте по 1к8 огнём к удару и ко второму урону."
         },
         "en": {
-          "name": "GREEN-FLAME BLADE",
+          "name": "Green-Flame Blade",
           "school": "Evocation",
           "castingTime": "1 action",
-          "range": "5 feet",
-          "components": "V, M",
-          "materials": "weapon",
+          "range": "Self (5-foot radius)",
+          "components": "S, M",
+          "materials": "Melee weapon worth at least 1 sp",
           "duration": "Instantaneous",
-          "description": "As part of the action used to cast this spell, you must make a melee attack with a weapon against one creature within the spell's range, otherwise the spell fails. On a hit, the target suffers the attack's normal effects, and green fire leaps from the target to a different creature of your choice that you can see within 5 feet of it. The second creature takes fire damage equal to your spellcasting ability modifier.\n This spell's damage increases when you reach higher levels. At 5th level, the melee attack deals an extra 1d8 fire damage to the target, and the fire damage to the second creature increases to 1d8 +your spellcasting ability modifier. Both damage rolls increase by 1d8 at 11th level and 17th level."
+          "description": "Make a weapon attack against a creature within 5 ft. On a hit, resolve the attack and optionally burn another visible creature within 5 ft of the first for fire damage equal to your spellcasting modifier. At levels 5, 11 and 17 add 1d8 fire to both targets’ damage."
         },
         "sr": {
           "name": "Sečivo zelenog plamena",
           "school": "Evokacija",
           "castingTime": "1 akcija",
-          "range": "5 stopa",
-          "components": "V, M",
-          "materials": "Oružje",
+          "range": "Na sebe (poluprečnik 5 stopa)",
+          "components": "S, M",
+          "materials": "Oružje za blisku borbu vredno bar 1 srebrnjak",
           "duration": "Trenutno",
-          "description": "Kao dio akcije koja je koristila ovu čini, morate napraviti izbliza napad s oružjem protiv jednog stvorenja u dometu čini, inače čini ne uspe. Na udaru, meta pati od normalnih efekata napada, i zelena vatra preskače od mete do drugog bića po vašem izboru koje možete videti u krugu od 5 stopa. Drugo stvorenje uzima štetu od vatre jednako vašoj magičnoj moći modifikator.\nOštećenje ove čini se povećava kada dostignete viši nivo. Na 5. nivou, melejski napad pokreće dodatnu 1d8 štetu od požara na metu, a šteta požara na drugom stvorenju se povećava na 1d8 + tvoja magija modifikator sposobnosti. Oba oštećenja se povećavaju za 1d8 na 11. i 17. nivou."
+          "description": "Napadnite oružjem stvorenje na najviše 5 stopa. Posle pogotka možete opržiti drugo vidljivo stvorenje do 5 stopa od mete. Vatrena šteta jednaka je modifikatoru bacanja čini. Na nivoima 5, 11 i 17 dodajte po 1d8 vatrene štete obema metama."
         }
       }
     },
@@ -11512,7 +12456,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -12618,7 +13562,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -12870,7 +13814,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -13225,7 +14169,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE"
+        "EEPC"
       ],
       "ritual": false,
       "concentration": true,
@@ -13277,7 +14221,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE"
+        "EEPC"
       ],
       "ritual": false,
       "concentration": true,
@@ -13329,7 +14273,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE"
+        "EEPC"
       ],
       "ritual": false,
       "concentration": true,
@@ -13381,7 +14325,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -14091,40 +15035,41 @@
         "wizard"
       ],
       "sources": [
-        "SCAG"
+        "SCAG",
+        "TCOE"
       ],
       "ritual": false,
       "concentration": false,
       "texts": {
         "ru": {
-          "name": "Лассо Молнии",
-          "school": "Проявление",
+          "name": "Лассо молнии",
+          "school": "Воплощение",
           "castingTime": "1 действие",
-          "range": "15 футов",
+          "range": "На себя (радиус 15 футов)",
           "components": "В",
           "materials": "",
           "duration": "Мгновенно",
-          "description": "Вы создаете хлыст молний, поражающий одно существо по вашему выбору в пределах дистанции, которое вы можете видеть. Цель должна сделать успешный спасбросок Силы или будет притянута на 10 футов по прямой линии к вам, а также получит 1к8 урона электричеством, если таким образом окажется в 5 футах от вас.\nУрон заклинания возрастает на 1к8 на 5м уровне (2к8), 11м уровне (3к8) и на 17м уровне (4к8)."
+          "description": "Видимое существо в 15 футах делает спасбросок Силы. При провале притяните его по прямой на расстояние до 10 футов. Если оно теперь в пределах 5 футов, оно получает 1к8 урона электричеством. Ещё по 1к8 на уровнях 5, 11 и 17."
         },
         "en": {
-          "name": "LIGHTNING LURE",
+          "name": "Lightning Lure",
           "school": "Evocation",
           "castingTime": "1 action",
-          "range": "15 feet",
+          "range": "Self (15-foot radius)",
           "components": "V",
           "materials": "",
           "duration": "Instantaneous",
-          "description": "You create a lash of lightning energy that strikes at one creature of your choice that you can see within range. The target must succeed on a Strength saving throw or be pulled up to 10 feet in a straight line toward you and then take 1d8 lightning damage if it is within 5 feet of you.\n This spell's damage increases by 1d8 when you reach 5th level (2d8), 11th level (3d8), and 17th level (4d8)."
+          "description": "A visible creature within 15 ft makes a Strength save. On failure pull it up to 10 ft straight toward you. If now within 5 ft, it takes 1d8 lightning damage. Add 1d8 at levels 5, 11 and 17."
         },
         "sr": {
-          "name": "Munjeviti mamac",
+          "name": "Munjeviti laso",
           "school": "Evokacija",
           "castingTime": "1 akcija",
-          "range": "15 stopa",
+          "range": "Na sebe (poluprečnik 15 stopa)",
           "components": "V",
           "materials": "",
           "duration": "Trenutno",
-          "description": "Napraviš udarac munje, koji udara u jedno stvorenje po tvom izboru, koje možeš da vidiš u dometu. Meta mora da uspe u bacanju za spas za snagu ili da bude povučena do 10 stopa pravo prema tebi i onda doživi oštećenje od 1d8 munje ako je unutar 5 stopa od tebe. [Bacanje za spas – Snaga]\nOštećenje ove čarolije se povećava za 1d8 kada dostignete 5. nivo (2d8), 11. nivo (3d8) i 17. nivo (4d8)."
+          "description": "Vidljivo stvorenje do 15 stopa baca spasavanje Snage. Pri neuspehu privucite ga pravo ka sebi do 10 stopa. Ako je sada do 5 stopa od vas, trpi 1d8 štete od munje. Dodajte po 1d8 na nivoima 5, 11 i 17."
         }
       }
     },
@@ -14403,7 +15348,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -14757,7 +15702,7 @@
         "warlock"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -15162,7 +16107,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -15361,7 +16306,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -16125,7 +17070,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -17837,7 +18782,7 @@
         "druid"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -18397,7 +19342,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -19758,7 +20703,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -20417,7 +21362,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -20725,7 +21670,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -21631,7 +22576,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -21975,6 +22920,7 @@
     {
       "id": "spell.sword-burst",
       "searchAliases": [
+        "Взрыв мечей",
         "SWORD BURST",
         "Вспышка Мечей"
       ],
@@ -21985,40 +22931,41 @@
         "wizard"
       ],
       "sources": [
-        "SCAG"
+        "SCAG",
+        "TCOE"
       ],
       "ritual": false,
       "concentration": false,
       "texts": {
         "ru": {
-          "name": "Вспышка Мечей",
-          "school": "Призыв",
+          "name": "Вспышка мечей",
+          "school": "Вызов",
           "castingTime": "1 действие",
-          "range": "5 футов",
+          "range": "На себя (радиус 5 футов)",
           "components": "В",
           "materials": "",
           "duration": "Мгновенно",
-          "description": "Вы на мгновение создаете круг призрачных мечей, вращающихся вокруг вас. Каждое существо, находящееся в зоне действия заклинания, кроме вас, должно сделать успешный спасбросок Ловкости или получит 1к6 урона силовым полем.\n Урон заклинания возрастает на 1к6 на 5м уровне (2к6), 11м уровне (3к6) и на 17м уровне (4к6)."
+          "description": "Все остальные существа в радиусе 5 футов делают спасбросок Ловкости. Провал наносит 1к6 урона силовым полем. Ещё по 1к6 на уровнях 5, 11 и 17."
         },
         "en": {
-          "name": "SWORD BURST",
+          "name": "Sword Burst",
           "school": "Conjuration",
           "castingTime": "1 action",
-          "range": "5 feet",
+          "range": "Self (5-foot radius)",
           "components": "V",
           "materials": "",
           "duration": "Instantaneous",
-          "description": "You create a momentary circle of spectral blades that sweep around you. Each creature within range, other than you, must succeed on a Dexterity saving throw or take 1d6 force damage.\nThis spell's damage increases by 1d6 when you reach 5th level (2d6), 11th level (3d6), and 17th level (4d6)."
+          "description": "Each other creature within 5 ft makes a Dexterity save or takes 1d6 force damage. Add 1d6 at levels 5, 11 and 17."
         },
         "sr": {
-          "name": "Prasak sečiva",
+          "name": "Prasak mačeva",
           "school": "Prizivanje",
           "castingTime": "1 akcija",
-          "range": "5 stopa",
+          "range": "Na sebe (poluprečnik 5 stopa)",
           "components": "V",
           "materials": "",
           "duration": "Trenutno",
-          "description": "Stvorite momentalni krug spektralnih oštrica koji vas obilazi. Svako stvorenje u dometu, osim tebe, mora da uspe u bacanju za spas (Spretnost) ili da ima 1d6 sile štete.\nOštećenje ove čarolije se povećava za 1d6 kada dostignete 5. nivo (2d6), 11. nivo (3d6) i 17. nivo (4d6)."
+          "description": "Sva druga stvorenja do 5 stopa bacaju spasavanje Spretnosti. Neuspeh nanosi 1d6 štete silom. Dodajte po 1d6 na nivoima 5, 11 i 17."
         }
       }
     },
@@ -22737,7 +23684,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -22890,7 +23837,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -23144,7 +24091,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -23750,7 +24697,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -24151,7 +25098,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -24253,7 +25200,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -24409,7 +25356,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -24560,7 +25507,7 @@
         "wizard"
       ],
       "sources": [
-        "TOEE",
+        "EEPC",
         "XGTE"
       ],
       "ritual": false,
@@ -25092,6 +26039,1098 @@
           "materials": "",
           "duration": "10 minuta",
           "description": "Napravite magičnu zonu koja čuva od prevare u 15-stopanskoj sferi koja je usredsređena na tačci vašeg izbora. Dok magija ne završi, stvorenje koje ulazi u područje čarolije po prvi put na skretanju ili počinje svoj skretanje mora izvršiti bacanje za spas (Harizma). Na propalog testa, stvorenje ne može da govori namerno laž dok je u radijusu. Znaš da li svako stvorenje uspeva ili ne uspe u bacanju za spas. Pogođeno stvorenje je svesno čini i tako može izbjeći odgovor na pitanja na koja bi normalno reagovalo lažu. Takva stvorenja mogu da izbegnu odgovore sve dok su u granicama istine."
+        }
+      }
+    },
+    {
+      "id": "spell.mind-sliver",
+      "searchAliases": [
+        "Осколок разума",
+        "Щепка разума"
+      ],
+      "level": 0,
+      "schoolId": "enchantment",
+      "classIds": [
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "sources": [
+        "TCOE"
+      ],
+      "ritual": false,
+      "concentration": false,
+      "texts": {
+        "ru": {
+          "name": "Расщепление разума",
+          "school": "Очарование",
+          "castingTime": "1 действие",
+          "range": "60 футов",
+          "components": "В",
+          "materials": "",
+          "duration": "1 раунд",
+          "description": "Видимая цель делает спасбросок Интеллекта. При провале она получает 1к6 психического урона и вычитает 1к4 из следующего спасброска до конца вашего следующего хода. Урон растёт на 1к6 на уровнях 5, 11 и 17."
+        },
+        "en": {
+          "name": "Mind Sliver",
+          "school": "Enchantment",
+          "castingTime": "1 action",
+          "range": "60 feet",
+          "components": "V",
+          "materials": "",
+          "duration": "1 round",
+          "description": "A visible target that fails an Intelligence save takes 1d6 psychic damage and subtracts 1d4 from its next save before your next turn ends. Add 1d6 damage at levels 5, 11 and 17."
+        },
+        "sr": {
+          "name": "Trn u umu",
+          "school": "Začaravanje",
+          "castingTime": "1 akcija",
+          "range": "60 stopa",
+          "components": "V",
+          "materials": "",
+          "duration": "1 runda",
+          "description": "Ako vidljiva meta ne uspe na spasavanju Inteligencije, trpi 1d6 psihičke štete i oduzima 1d4 od sledećeg spasavanja pre kraja vašeg sledećeg poteza. Dodajte po 1d6 štete na nivoima 5, 11 i 17."
+        }
+      }
+    },
+    {
+      "id": "spell.tasha-s-caustic-brew",
+      "searchAliases": [
+        "Кислотный поток Таши",
+        "Едкий отвар Таши"
+      ],
+      "level": 1,
+      "schoolId": "evocation",
+      "classIds": [
+        "artificer",
+        "sorcerer",
+        "wizard"
+      ],
+      "sources": [
+        "TCOE"
+      ],
+      "ritual": false,
+      "concentration": true,
+      "texts": {
+        "ru": {
+          "name": "Едкое варево Таши",
+          "school": "Воплощение",
+          "castingTime": "1 действие",
+          "range": "На себя (линия 30 футов)",
+          "components": "В, С, М",
+          "materials": "Испорченная еда",
+          "duration": "До 1 минуты",
+          "description": "Линия кислоты шириной 5 футов. Провал спасброска Ловкости покрывает существо кислотой. В начале каждого своего хода оно получает 2к4 урона кислотой. Любое существо может действием убрать кислоту с одной цели. За каждый круг выше 1-го добавьте 2к4."
+        },
+        "en": {
+          "name": "Tasha's Caustic Brew",
+          "school": "Evocation",
+          "castingTime": "1 action",
+          "range": "Self (30-foot line)",
+          "components": "V, S, M",
+          "materials": "Spoiled food",
+          "duration": "Up to 1 minute",
+          "description": "Creatures in the 5-ft-wide line that fail a Dexterity save take 2d4 acid damage at the start of each of their turns. Anyone can spend an action to clear the acid from one target. Add 2d4 per slot level above 1."
+        },
+        "sr": {
+          "name": "Tašin nagrizajući napitak",
+          "school": "Evokacija",
+          "castingTime": "1 akcija",
+          "range": "Na sebe (linija od 30 stopa)",
+          "components": "V, S, M",
+          "materials": "Pokvarena hrana",
+          "duration": "Do 1 minuta",
+          "description": "Stvorenja u liniji širokoj 5 stopa koja ne uspeju na spasavanju Spretnosti trpe 2d4 kiselinske štete na početku svakog svog poteza. Svako može akcijom ukloniti kiselinu sa jedne mete. Dodajte 2d4 po nivou iznad 1."
+        }
+      }
+    },
+    {
+      "id": "spell.tasha-s-mind-whip",
+      "searchAliases": [
+        "Хлыст разума Таши",
+        "Плеть разума Таши"
+      ],
+      "level": 2,
+      "schoolId": "enchantment",
+      "classIds": [
+        "sorcerer",
+        "wizard"
+      ],
+      "sources": [
+        "TCOE"
+      ],
+      "ritual": false,
+      "concentration": false,
+      "texts": {
+        "ru": {
+          "name": "Ментальный кнут Таши",
+          "school": "Очарование",
+          "castingTime": "1 действие",
+          "range": "90 футов",
+          "components": "В",
+          "materials": "",
+          "duration": "1 раунд",
+          "description": "Видимая цель делает спасбросок Интеллекта. При провале она получает 3к6 психического урона, теряет реакции до конца следующего хода и в этот ход выбирает только одно из трёх — перемещение, действие или бонусное действие. Успех оставляет только половину урона. Ещё одна цель за круг выше 2-го."
+        },
+        "en": {
+          "name": "Tasha's Mind Whip",
+          "school": "Enchantment",
+          "castingTime": "1 action",
+          "range": "90 feet",
+          "components": "V",
+          "materials": "",
+          "duration": "1 round",
+          "description": "A visible creature makes an Intelligence save. Failure deals 3d6 psychic damage and prevents reactions through its next turn. On that turn it gets only one of movement, action or bonus action. Success means half damage only. Target one more creature per slot level above 2."
+        },
+        "sr": {
+          "name": "Tašin bič uma",
+          "school": "Začaravanje",
+          "castingTime": "1 akcija",
+          "range": "90 stopa",
+          "components": "V",
+          "materials": "",
+          "duration": "1 runda",
+          "description": "Vidljiva meta baca spasavanje Inteligencije. Pri neuspehu trpi 3d6 psihičke štete, gubi reakcije do kraja sledećeg poteza i tada bira samo kretanje, akciju ili bonus akciju. Uspeh donosi samo pola štete. Još jedna meta po nivou iznad 2."
+        }
+      }
+    },
+    {
+      "id": "spell.intellect-fortress",
+      "searchAliases": [
+        "Интеллектуальная крепость"
+      ],
+      "level": 3,
+      "schoolId": "abjuration",
+      "classIds": [
+        "artificer",
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "sources": [
+        "TCOE"
+      ],
+      "ritual": false,
+      "concentration": true,
+      "texts": {
+        "ru": {
+          "name": "Крепость разума",
+          "school": "Ограждение",
+          "castingTime": "1 действие",
+          "range": "30 футов",
+          "components": "В, С",
+          "materials": "",
+          "duration": "До 1 часа",
+          "description": "Вы или согласное видимое существо получаете сопротивление психическому урону и преимущество на спасброски Интеллекта, Мудрости и Харизмы. За круг выше 3-го добавьте цель. При накладывании все цели должны находиться в 30 футах друг от друга."
+        },
+        "en": {
+          "name": "Intellect Fortress",
+          "school": "Abjuration",
+          "castingTime": "1 action",
+          "range": "30 feet",
+          "components": "V, S",
+          "materials": "",
+          "duration": "Up to 1 hour",
+          "description": "You or a willing creature you see gain psychic resistance and advantage on Intelligence, Wisdom and Charisma saves. Add one target per slot level above 3. All targets must start within 30 ft of each other."
+        },
+        "sr": {
+          "name": "Tvrđava uma",
+          "school": "Odricanje",
+          "castingTime": "1 akcija",
+          "range": "30 stopa",
+          "components": "V, S",
+          "materials": "",
+          "duration": "Do 1 sata",
+          "description": "Vi ili voljno vidljivo stvorenje dobijate otpornost na psihičku štetu i prednost na spasavanja Inteligencije, Mudrosti i Harizme. Dodajte metu po nivou iznad 3. Mete na početku moraju biti do 30 stopa jedna od druge."
+        }
+      }
+    },
+    {
+      "id": "spell.spirit-shroud",
+      "searchAliases": [],
+      "level": 3,
+      "schoolId": "necromancy",
+      "classIds": [
+        "cleric",
+        "paladin",
+        "warlock",
+        "wizard"
+      ],
+      "sources": [
+        "TCOE"
+      ],
+      "ritual": false,
+      "concentration": true,
+      "texts": {
+        "ru": {
+          "name": "Покров духов",
+          "school": "Некромантия",
+          "castingTime": "1 бонусное действие",
+          "range": "На себя",
+          "components": "В, С",
+          "materials": "",
+          "duration": "До 1 минуты",
+          "description": "Выберите излучение, некротический урон или холод. Попадания по существам в пределах 10 футов наносят ещё 1к8 этого типа и блокируют восстановление хитов до начала вашего следующего хода. Выбранные видимые существа, начинающие ход в этой зоне, теряют 10 футов скорости до начала вашего следующего хода. Ещё 1к8 за каждые два круга выше 3-го."
+        },
+        "en": {
+          "name": "Spirit Shroud",
+          "school": "Necromancy",
+          "castingTime": "1 bonus action",
+          "range": "Self",
+          "components": "V, S",
+          "materials": "",
+          "duration": "Up to 1 minute",
+          "description": "Choose radiant, necrotic or cold. Hits on creatures within 10 ft deal an extra 1d8 of that type and block healing until your next turn starts. Visible creatures you choose starting a turn there lose 10 ft of speed until your next turn starts. Add 1d8 per two slot levels above 3."
+        },
+        "sr": {
+          "name": "Plašt duhova",
+          "school": "Nekromantija",
+          "castingTime": "1 bonus akcija",
+          "range": "Na sebe",
+          "components": "V, S",
+          "materials": "",
+          "duration": "Do 1 minuta",
+          "description": "Izaberite zračenje, nekrotičnu štetu ili hladnoću. Pogoci na do 10 stopa dodaju 1d8 te štete i sprečavaju lečenje do početka vašeg narednog poteza. Izabrana vidljiva stvorenja koja tu počnu potez gube 10 stopa brzine do početka vašeg narednog poteza. Dodajte 1d8 na svaka dva nivoa iznad 3."
+        }
+      }
+    },
+    {
+      "id": "spell.summon-beast",
+      "searchAliases": [
+        "Призыв животного"
+      ],
+      "level": 2,
+      "schoolId": "conjuration",
+      "classIds": [
+        "druid",
+        "ranger"
+      ],
+      "sources": [
+        "TCOE"
+      ],
+      "ritual": false,
+      "concentration": true,
+      "texts": {
+        "ru": {
+          "name": "Призыв зверя",
+          "school": "Вызов",
+          "castingTime": "1 действие",
+          "range": "90 футов",
+          "components": "В, С, М",
+          "materials": "Позолоченный жёлудь с пером, шерстью и рыбьим хвостом (≥ 200 зм)",
+          "duration": "До 1 часа",
+          "description": "Призовите духа в видимое свободное место. Формы — воздух, суша, вода. Дух ходит сразу после вас и выполняет устные команды без затрат действия. Без команды уклоняется и избегает угроз. Исчезает при 0 хитов или с окончанием заклинания.\nКД 11 + круг ячейки. Хиты по формам — 20 / 30 / 30, ещё 5 за круг выше 2-го. Число атак равно половине круга с округлением вниз."
+        },
+        "en": {
+          "name": "Summon Beast",
+          "school": "Conjuration",
+          "castingTime": "1 action",
+          "range": "90 feet",
+          "components": "V, S, M",
+          "materials": "Gilded acorn holding fur, a feather and a fish tail (≥ 200 gp)",
+          "duration": "Up to 1 hour",
+          "description": "Summon a spirit in a visible empty space. Choose air, land or water. It acts after your turn, following spoken orders at no action cost. Without orders it Dodges and avoids danger. It vanishes at 0 HP or when the spell ends.\nAC 11 + slot level. HP by form in order — 20 / 30 / 30, plus 5 per slot level above 2. Multiattack gives half the slot level in attacks, rounded down."
+        },
+        "sr": {
+          "name": "Prizivanje zveri",
+          "school": "Prizivanje",
+          "castingTime": "1 akcija",
+          "range": "90 stopa",
+          "components": "V, S, M",
+          "materials": "Pozlaćen žir sa krznom, perom i ribljim repom (≥ 200 zn)",
+          "duration": "Do 1 sata",
+          "description": "Prizovite duha na vidljivo slobodno mesto. Oblici su vazduh, kopno ili voda. Deluje odmah posle vas i prati usmene naredbe bez trošenja akcije. Bez naredbe se brani i izbegava opasnost. Nestaje na 0 HP ili na kraju čini.\nKlasa oklopa 11 + nivo čini. HP redom po oblicima — 20 / 30 / 30, još 5 po nivou iznad 2. Broj napada je polovina nivoa čini zaokružena naniže."
+        }
+      }
+    },
+    {
+      "id": "spell.summon-fey",
+      "searchAliases": [
+        "Призыв фейского духа"
+      ],
+      "level": 3,
+      "schoolId": "conjuration",
+      "classIds": [
+        "druid",
+        "ranger",
+        "warlock",
+        "wizard"
+      ],
+      "sources": [
+        "TCOE"
+      ],
+      "ritual": false,
+      "concentration": true,
+      "texts": {
+        "ru": {
+          "name": "Призыв феи",
+          "school": "Вызов",
+          "castingTime": "1 действие",
+          "range": "90 футов",
+          "components": "В, С, М",
+          "materials": "Позолоченный цветок (≥ 300 зм)",
+          "duration": "До 1 часа",
+          "description": "Призовите духа в видимое свободное место. Формы — ярость, веселье, хитрость. Дух ходит сразу после вас и выполняет устные команды без затрат действия. Без команды уклоняется и избегает угроз. Исчезает при 0 хитов или с окончанием заклинания.\nКД 12 + круг ячейки. Хиты по формам — 30, ещё 10 за круг выше 3-го. Число атак равно половине круга с округлением вниз."
+        },
+        "en": {
+          "name": "Summon Fey",
+          "school": "Conjuration",
+          "castingTime": "1 action",
+          "range": "90 feet",
+          "components": "V, S, M",
+          "materials": "Gilded flower (≥ 300 gp)",
+          "duration": "Up to 1 hour",
+          "description": "Summon a spirit in a visible empty space. Choose fuming, mirthful or tricksy. It acts after your turn, following spoken orders at no action cost. Without orders it Dodges and avoids danger. It vanishes at 0 HP or when the spell ends.\nAC 12 + slot level. HP by form in order — 30, plus 10 per slot level above 3. Multiattack gives half the slot level in attacks, rounded down."
+        },
+        "sr": {
+          "name": "Prizivanje vile",
+          "school": "Prizivanje",
+          "castingTime": "1 akcija",
+          "range": "90 stopa",
+          "components": "V, S, M",
+          "materials": "Pozlaćen cvet (≥ 300 zn)",
+          "duration": "Do 1 sata",
+          "description": "Prizovite duha na vidljivo slobodno mesto. Oblici su bes, veselje ili lukavost. Deluje odmah posle vas i prati usmene naredbe bez trošenja akcije. Bez naredbe se brani i izbegava opasnost. Nestaje na 0 HP ili na kraju čini.\nKlasa oklopa 12 + nivo čini. HP redom po oblicima — 30, još 10 po nivou iznad 3. Broj napada je polovina nivoa čini zaokružena naniže."
+        }
+      }
+    },
+    {
+      "id": "spell.summon-shadowspawn",
+      "searchAliases": [
+        "Призыв теневого отродья",
+        "Призыв исчадия тени"
+      ],
+      "level": 3,
+      "schoolId": "conjuration",
+      "classIds": [
+        "warlock",
+        "wizard"
+      ],
+      "sources": [
+        "TCOE"
+      ],
+      "ritual": false,
+      "concentration": true,
+      "texts": {
+        "ru": {
+          "name": "Призыв порождения тени",
+          "school": "Вызов",
+          "castingTime": "1 действие",
+          "range": "90 футов",
+          "components": "В, С, М",
+          "materials": "Хрустальный флакон со слезами (≥ 300 зм)",
+          "duration": "До 1 часа",
+          "description": "Призовите духа в видимое свободное место. Формы — ярость, страх, отчаяние. Дух ходит сразу после вас и выполняет устные команды без затрат действия. Без команды уклоняется и избегает угроз. Исчезает при 0 хитов или с окончанием заклинания.\nКД 11 + круг ячейки. Хиты по формам — 35, ещё 15 за круг выше 3-го. Число атак равно половине круга с округлением вниз."
+        },
+        "en": {
+          "name": "Summon Shadowspawn",
+          "school": "Conjuration",
+          "castingTime": "1 action",
+          "range": "90 feet",
+          "components": "V, S, M",
+          "materials": "Crystal vial of tears (≥ 300 gp)",
+          "duration": "Up to 1 hour",
+          "description": "Summon a spirit in a visible empty space. Choose fury, fear or despair. It acts after your turn, following spoken orders at no action cost. Without orders it Dodges and avoids danger. It vanishes at 0 HP or when the spell ends.\nAC 11 + slot level. HP by form in order — 35, plus 15 per slot level above 3. Multiattack gives half the slot level in attacks, rounded down."
+        },
+        "sr": {
+          "name": "Prizivanje senke",
+          "school": "Prizivanje",
+          "castingTime": "1 akcija",
+          "range": "90 stopa",
+          "components": "V, S, M",
+          "materials": "Kristalna bočica sa suzama (≥ 300 zn)",
+          "duration": "Do 1 sata",
+          "description": "Prizovite duha na vidljivo slobodno mesto. Oblici su bes, strah ili očaj. Deluje odmah posle vas i prati usmene naredbe bez trošenja akcije. Bez naredbe se brani i izbegava opasnost. Nestaje na 0 HP ili na kraju čini.\nKlasa oklopa 11 + nivo čini. HP redom po oblicima — 35, još 15 po nivou iznad 3. Broj napada je polovina nivoa čini zaokružena naniže."
+        }
+      }
+    },
+    {
+      "id": "spell.summon-undead",
+      "searchAliases": [],
+      "level": 3,
+      "schoolId": "necromancy",
+      "classIds": [
+        "warlock",
+        "wizard"
+      ],
+      "sources": [
+        "TCOE"
+      ],
+      "ritual": false,
+      "concentration": true,
+      "texts": {
+        "ru": {
+          "name": "Призыв нежити",
+          "school": "Некромантия",
+          "castingTime": "1 действие",
+          "range": "90 футов",
+          "components": "В, С, М",
+          "materials": "Позолоченный череп (≥ 300 зм)",
+          "duration": "До 1 часа",
+          "description": "Призовите духа в видимое свободное место. Формы — призрачная, гниющая, костяная. Дух ходит сразу после вас и выполняет устные команды без затрат действия. Без команды уклоняется и избегает угроз. Исчезает при 0 хитов или с окончанием заклинания.\nКД 11 + круг ячейки. Хиты по формам — 30 / 30 / 20, ещё 10 за круг выше 3-го. Число атак равно половине круга с округлением вниз."
+        },
+        "en": {
+          "name": "Summon Undead",
+          "school": "Necromancy",
+          "castingTime": "1 action",
+          "range": "90 feet",
+          "components": "V, S, M",
+          "materials": "Gilded skull (≥ 300 gp)",
+          "duration": "Up to 1 hour",
+          "description": "Summon a spirit in a visible empty space. Choose ghostly, putrid or skeletal. It acts after your turn, following spoken orders at no action cost. Without orders it Dodges and avoids danger. It vanishes at 0 HP or when the spell ends.\nAC 11 + slot level. HP by form in order — 30 / 30 / 20, plus 10 per slot level above 3. Multiattack gives half the slot level in attacks, rounded down."
+        },
+        "sr": {
+          "name": "Prizivanje nemrtvog",
+          "school": "Nekromantija",
+          "castingTime": "1 akcija",
+          "range": "90 stopa",
+          "components": "V, S, M",
+          "materials": "Pozlaćena lobanja (≥ 300 zn)",
+          "duration": "Do 1 sata",
+          "description": "Prizovite duha na vidljivo slobodno mesto. Oblici su sablast, trulež ili kostur. Deluje odmah posle vas i prati usmene naredbe bez trošenja akcije. Bez naredbe se brani i izbegava opasnost. Nestaje na 0 HP ili na kraju čini.\nKlasa oklopa 11 + nivo čini. HP redom po oblicima — 30 / 30 / 20, još 10 po nivou iznad 3. Broj napada je polovina nivoa čini zaokružena naniže."
+        }
+      }
+    },
+    {
+      "id": "spell.summon-aberration",
+      "searchAliases": [],
+      "level": 4,
+      "schoolId": "conjuration",
+      "classIds": [
+        "warlock",
+        "wizard"
+      ],
+      "sources": [
+        "TCOE"
+      ],
+      "ritual": false,
+      "concentration": true,
+      "texts": {
+        "ru": {
+          "name": "Призыв аберрации",
+          "school": "Вызов",
+          "castingTime": "1 действие",
+          "range": "90 футов",
+          "components": "В, С, М",
+          "materials": "Флакон с платиновой инкрустацией, глазом и маринованным щупальцем (≥ 400 зм)",
+          "duration": "До 1 часа",
+          "description": "Призовите духа в видимое свободное место. Формы — родич бехолдера, слаад, звёздное отродье. Дух ходит сразу после вас и выполняет устные команды без затрат действия. Без команды уклоняется и избегает угроз. Исчезает при 0 хитов или с окончанием заклинания.\nКД 11 + круг ячейки. Хиты по формам — 40, ещё 10 за круг выше 4-го. Число атак равно половине круга с округлением вниз."
+        },
+        "en": {
+          "name": "Summon Aberration",
+          "school": "Conjuration",
+          "castingTime": "1 action",
+          "range": "90 feet",
+          "components": "V, S, M",
+          "materials": "Platinum-inlaid vial with an eye and a pickled tentacle (≥ 400 gp)",
+          "duration": "Up to 1 hour",
+          "description": "Summon a spirit in a visible empty space. Choose beholderkin, slaad or star spawn. It acts after your turn, following spoken orders at no action cost. Without orders it Dodges and avoids danger. It vanishes at 0 HP or when the spell ends.\nAC 11 + slot level. HP by form in order — 40, plus 10 per slot level above 4. Multiattack gives half the slot level in attacks, rounded down."
+        },
+        "sr": {
+          "name": "Prizivanje aberacije",
+          "school": "Prizivanje",
+          "castingTime": "1 akcija",
+          "range": "90 stopa",
+          "components": "V, S, M",
+          "materials": "Bočica ukrašena platinom sa okom i ukiseljenim pipkom (≥ 400 zn)",
+          "duration": "Do 1 sata",
+          "description": "Prizovite duha na vidljivo slobodno mesto. Oblici su srodnik posmatrača, slad ili zvezdano čedo. Deluje odmah posle vas i prati usmene naredbe bez trošenja akcije. Bez naredbe se brani i izbegava opasnost. Nestaje na 0 HP ili na kraju čini.\nKlasa oklopa 11 + nivo čini. HP redom po oblicima — 40, još 10 po nivou iznad 4. Broj napada je polovina nivoa čini zaokružena naniže."
+        }
+      }
+    },
+    {
+      "id": "spell.summon-construct",
+      "searchAliases": [],
+      "level": 4,
+      "schoolId": "conjuration",
+      "classIds": [
+        "artificer",
+        "wizard"
+      ],
+      "sources": [
+        "TCOE"
+      ],
+      "ritual": false,
+      "concentration": true,
+      "texts": {
+        "ru": {
+          "name": "Призыв конструкта",
+          "school": "Вызов",
+          "castingTime": "1 действие",
+          "range": "90 футов",
+          "components": "В, С, М",
+          "materials": "Узорчатый ларец из камня и металла (≥ 400 зм)",
+          "duration": "До 1 часа",
+          "description": "Призовите духа в видимое свободное место. Формы — глина, металл, камень. Дух ходит сразу после вас и выполняет устные команды без затрат действия. Без команды уклоняется и избегает угроз. Исчезает при 0 хитов или с окончанием заклинания.\nКД 13 + круг ячейки. Хиты по формам — 40, ещё 15 за круг выше 4-го. Число атак равно половине круга с округлением вниз."
+        },
+        "en": {
+          "name": "Summon Construct",
+          "school": "Conjuration",
+          "castingTime": "1 action",
+          "range": "90 feet",
+          "components": "V, S, M",
+          "materials": "Decorated metal and stone coffer (≥ 400 gp)",
+          "duration": "Up to 1 hour",
+          "description": "Summon a spirit in a visible empty space. Choose clay, metal or stone. It acts after your turn, following spoken orders at no action cost. Without orders it Dodges and avoids danger. It vanishes at 0 HP or when the spell ends.\nAC 13 + slot level. HP by form in order — 40, plus 15 per slot level above 4. Multiattack gives half the slot level in attacks, rounded down."
+        },
+        "sr": {
+          "name": "Prizivanje konstrukta",
+          "school": "Prizivanje",
+          "castingTime": "1 akcija",
+          "range": "90 stopa",
+          "components": "V, S, M",
+          "materials": "Ukrašeni kovčežić od kamena i metala (≥ 400 zn)",
+          "duration": "Do 1 sata",
+          "description": "Prizovite duha na vidljivo slobodno mesto. Oblici su glina, metal ili kamen. Deluje odmah posle vas i prati usmene naredbe bez trošenja akcije. Bez naredbe se brani i izbegava opasnost. Nestaje na 0 HP ili na kraju čini.\nKlasa oklopa 13 + nivo čini. HP redom po oblicima — 40, još 15 po nivou iznad 4. Broj napada je polovina nivoa čini zaokružena naniže."
+        }
+      }
+    },
+    {
+      "id": "spell.summon-elemental",
+      "searchAliases": [],
+      "level": 4,
+      "schoolId": "conjuration",
+      "classIds": [
+        "druid",
+        "ranger",
+        "wizard"
+      ],
+      "sources": [
+        "TCOE"
+      ],
+      "ritual": false,
+      "concentration": true,
+      "texts": {
+        "ru": {
+          "name": "Призыв элементаля",
+          "school": "Вызов",
+          "castingTime": "1 действие",
+          "range": "90 футов",
+          "components": "В, С, М",
+          "materials": "Флакон с золотой инкрустацией, воздухом, камешком, пеплом и водой (≥ 400 зм)",
+          "duration": "До 1 часа",
+          "description": "Призовите духа в видимое свободное место. Формы — воздух, земля, огонь, вода. Дух ходит сразу после вас и выполняет устные команды без затрат действия. Без команды уклоняется и избегает угроз. Исчезает при 0 хитов или с окончанием заклинания.\nКД 11 + круг ячейки. Хиты по формам — 50, ещё 10 за круг выше 4-го. Число атак равно половине круга с округлением вниз."
+        },
+        "en": {
+          "name": "Summon Elemental",
+          "school": "Conjuration",
+          "castingTime": "1 action",
+          "range": "90 feet",
+          "components": "V, S, M",
+          "materials": "Gold-inlaid vial containing water, ash, a pebble and air (≥ 400 gp)",
+          "duration": "Up to 1 hour",
+          "description": "Summon a spirit in a visible empty space. Choose air, earth, fire or water. It acts after your turn, following spoken orders at no action cost. Without orders it Dodges and avoids danger. It vanishes at 0 HP or when the spell ends.\nAC 11 + slot level. HP by form in order — 50, plus 10 per slot level above 4. Multiattack gives half the slot level in attacks, rounded down."
+        },
+        "sr": {
+          "name": "Prizivanje elementala",
+          "school": "Prizivanje",
+          "castingTime": "1 akcija",
+          "range": "90 stopa",
+          "components": "V, S, M",
+          "materials": "Bočica ukrašena zlatom sa vodom, pepelom, kamenčićem i vazduhom (≥ 400 zn)",
+          "duration": "Do 1 sata",
+          "description": "Prizovite duha na vidljivo slobodno mesto. Oblici su vazduh, zemlja, vatra ili voda. Deluje odmah posle vas i prati usmene naredbe bez trošenja akcije. Bez naredbe se brani i izbegava opasnost. Nestaje na 0 HP ili na kraju čini.\nKlasa oklopa 11 + nivo čini. HP redom po oblicima — 50, još 10 po nivou iznad 4. Broj napada je polovina nivoa čini zaokružena naniže."
+        }
+      }
+    },
+    {
+      "id": "spell.summon-celestial",
+      "searchAliases": [],
+      "level": 5,
+      "schoolId": "conjuration",
+      "classIds": [
+        "cleric",
+        "paladin"
+      ],
+      "sources": [
+        "TCOE"
+      ],
+      "ritual": false,
+      "concentration": true,
+      "texts": {
+        "ru": {
+          "name": "Призыв небожителя",
+          "school": "Вызов",
+          "castingTime": "1 действие",
+          "range": "90 футов",
+          "components": "В, С, М",
+          "materials": "Золотой реликварий (≥ 500 зм)",
+          "duration": "До 1 часа",
+          "description": "Призовите духа в видимое свободное место. Формы — мститель, защитник. Дух ходит сразу после вас и выполняет устные команды без затрат действия. Без команды уклоняется и избегает угроз. Исчезает при 0 хитов или с окончанием заклинания.\nКД 11 / 13 + круг ячейки. Хиты по формам — 40, ещё 10 за круг выше 5-го. Число атак равно половине круга с округлением вниз."
+        },
+        "en": {
+          "name": "Summon Celestial",
+          "school": "Conjuration",
+          "castingTime": "1 action",
+          "range": "90 feet",
+          "components": "V, S, M",
+          "materials": "Gold reliquary (≥ 500 gp)",
+          "duration": "Up to 1 hour",
+          "description": "Summon a spirit in a visible empty space. Choose avenger or defender. It acts after your turn, following spoken orders at no action cost. Without orders it Dodges and avoids danger. It vanishes at 0 HP or when the spell ends.\nAC 11 / 13 + slot level. HP by form in order — 40, plus 10 per slot level above 5. Multiattack gives half the slot level in attacks, rounded down."
+        },
+        "sr": {
+          "name": "Prizivanje nebesnika",
+          "school": "Prizivanje",
+          "castingTime": "1 akcija",
+          "range": "90 stopa",
+          "components": "V, S, M",
+          "materials": "Zlatni relikvijar (≥ 500 zn)",
+          "duration": "Do 1 sata",
+          "description": "Prizovite duha na vidljivo slobodno mesto. Oblici su osvetnik ili zaštitnik. Deluje odmah posle vas i prati usmene naredbe bez trošenja akcije. Bez naredbe se brani i izbegava opasnost. Nestaje na 0 HP ili na kraju čini.\nKlasa oklopa 11 / 13 + nivo čini. HP redom po oblicima — 40, još 10 po nivou iznad 5. Broj napada je polovina nivoa čini zaokružena naniže."
+        }
+      }
+    },
+    {
+      "id": "spell.summon-fiend",
+      "searchAliases": [],
+      "level": 6,
+      "schoolId": "conjuration",
+      "classIds": [
+        "warlock",
+        "wizard"
+      ],
+      "sources": [
+        "TCOE"
+      ],
+      "ritual": false,
+      "concentration": true,
+      "texts": {
+        "ru": {
+          "name": "Призыв исчадия",
+          "school": "Вызов",
+          "castingTime": "1 действие",
+          "range": "90 футов",
+          "components": "В, С, М",
+          "materials": "Рубиновый флакон с кровью гуманоида (≥ 600 зм)",
+          "duration": "До 1 часа",
+          "description": "Призовите духа в видимое свободное место. Формы — демон, дьявол, юголот. Дух ходит сразу после вас и выполняет устные команды без затрат действия. Без команды уклоняется и избегает угроз. Исчезает при 0 хитов или с окончанием заклинания.\nКД 12 + круг ячейки. Хиты по формам — 50 / 40 / 60, ещё 15 за круг выше 6-го. Число атак равно половине круга с округлением вниз."
+        },
+        "en": {
+          "name": "Summon Fiend",
+          "school": "Conjuration",
+          "castingTime": "1 action",
+          "range": "90 feet",
+          "components": "V, S, M",
+          "materials": "Ruby vial of humanoid blood (≥ 600 gp)",
+          "duration": "Up to 1 hour",
+          "description": "Summon a spirit in a visible empty space. Choose demon, devil or yugoloth. It acts after your turn, following spoken orders at no action cost. Without orders it Dodges and avoids danger. It vanishes at 0 HP or when the spell ends.\nAC 12 + slot level. HP by form in order — 50 / 40 / 60, plus 15 per slot level above 6. Multiattack gives half the slot level in attacks, rounded down."
+        },
+        "sr": {
+          "name": "Prizivanje paklenog bića",
+          "school": "Prizivanje",
+          "castingTime": "1 akcija",
+          "range": "90 stopa",
+          "components": "V, S, M",
+          "materials": "Bočica od rubina sa krvlju humanoida (≥ 600 zn)",
+          "duration": "Do 1 sata",
+          "description": "Prizovite duha na vidljivo slobodno mesto. Oblici su demon, đavo ili jugolot. Deluje odmah posle vas i prati usmene naredbe bez trošenja akcije. Bez naredbe se brani i izbegava opasnost. Nestaje na 0 HP ili na kraju čini.\nKlasa oklopa 12 + nivo čini. HP redom po oblicima — 50 / 40 / 60, još 15 po nivou iznad 6. Broj napada je polovina nivoa čini zaokružena naniže."
+        }
+      }
+    },
+    {
+      "id": "spell.tasha-s-otherworldly-guise",
+      "searchAliases": [
+        "Потустороннее обличье Таши"
+      ],
+      "level": 6,
+      "schoolId": "transmutation",
+      "classIds": [
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "sources": [
+        "TCOE"
+      ],
+      "ritual": false,
+      "concentration": true,
+      "texts": {
+        "ru": {
+          "name": "Потусторонний облик Таши",
+          "school": "Преобразование",
+          "castingTime": "1 бонусное действие",
+          "range": "На себя",
+          "components": "В, С, М",
+          "materials": "Предмет с гравировкой символа Внешних планов от 500 зм",
+          "duration": "До 1 минуты",
+          "description": "Нижние планы дают иммунитет к огню, яду и отравлению. Верхние — к излучению, некротическому урону и очарованию. Выберите один вариант. Вы получаете полёт 40 футов и +2 КД. Атаки оружием магические, для попадания и урона можно взять заклинательную характеристику. Действие Атака на своём ходу даёт две атаки, если их ещё не было."
+        },
+        "en": {
+          "name": "Tasha's Otherworldly Guise",
+          "school": "Transmutation",
+          "castingTime": "1 bonus action",
+          "range": "Self",
+          "components": "V, S, M",
+          "materials": "Object engraved with an Outer Planes emblem worth at least 500 gp",
+          "duration": "Up to 1 minute",
+          "description": "Choose immunity to fire, poison damage and poisoning (Lower Planes) or radiant, necrotic and charm (Upper Planes). Gain flight 40 ft and +2 AC. Weapon attacks count as magical and may use your casting ability for attack and damage. Your Attack action on your turn allows two attacks if it normally grants one."
+        },
+        "sr": {
+          "name": "Tašin onostrani lik",
+          "school": "Transmutacija",
+          "castingTime": "1 bonus akcija",
+          "range": "Na sebe",
+          "components": "V, S, M",
+          "materials": "Predmet sa urezanim simbolom spoljašnjih ravni vredan bar 500 zlatnika",
+          "duration": "Do 1 minuta",
+          "description": "Izaberite imunitet na vatru, otrov i trovanje (niže ravni) ili zračenje, nekrotičnu štetu i očaranost (više ravni). Dobijate let od 40 stopa i +2 na oklop. Napadi oružjem su magični i mogu koristiti osobinu za čini za pogodak i štetu. Akcija napada na vašem potezu daje dva napada ako inače daje jedan."
+        }
+      }
+    },
+    {
+      "id": "spell.dream-of-the-blue-veil",
+      "searchAliases": [
+        "Сон о синей вуали",
+        "Сон голубой завесы"
+      ],
+      "level": 7,
+      "schoolId": "conjuration",
+      "classIds": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "sources": [
+        "TCOE"
+      ],
+      "ritual": false,
+      "concentration": false,
+      "texts": {
+        "ru": {
+          "name": "Сон синей завесы",
+          "school": "Вызов",
+          "castingTime": "10 минут",
+          "range": "20 футов",
+          "components": "В, С, М",
+          "materials": "Магический предмет или согласный путешественник из нужного мира",
+          "duration": "6 часов",
+          "description": "Вы и до восьми согласных существ теряете сознание. После шести часов сна вы переноситесь в другой известный вам мир Материального плана, в безопасное место не далее мили от места создания предмета или рождения участника из этого мира. Получивший урон выбывает. Урон вам отменяет путешествие для всех."
+        },
+        "en": {
+          "name": "Dream of the Blue Veil",
+          "school": "Conjuration",
+          "castingTime": "10 minutes",
+          "range": "20 feet",
+          "components": "V, S, M",
+          "materials": "Magic item or willing traveller native to the destination",
+          "duration": "6 hours",
+          "description": "You and up to eight willing creatures fall unconscious. After six uninterrupted hours travel to another known Material Plane world. Arrive safely within a mile of the item’s creation or a traveller’s birthplace there. Damage excludes that traveller. Damage to you cancels the entire trip."
+        },
+        "sr": {
+          "name": "San o plavom velu",
+          "school": "Prizivanje",
+          "castingTime": "10 minuta",
+          "range": "20 stopa",
+          "components": "V, S, M",
+          "materials": "Magični predmet ili voljni saputnik iz ciljnog sveta",
+          "duration": "6 sati",
+          "description": "Vi i do osam voljnih stvorenja gubite svest. Posle šest sati prelazite u drugi poznati svet materijalne ravni, na bezbedno mesto unutar milje od nastanka predmeta ili rođenja saputnika iz tog sveta. Povređen saputnik ostaje. Ako vi pretrpite štetu, niko ne putuje."
+        }
+      }
+    },
+    {
+      "id": "spell.blade-of-disaster",
+      "searchAliases": [
+        "Клинок бедствия"
+      ],
+      "level": 9,
+      "schoolId": "conjuration",
+      "classIds": [
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "sources": [
+        "TCOE"
+      ],
+      "ritual": false,
+      "concentration": true,
+      "texts": {
+        "ru": {
+          "name": "Клинок катастрофы",
+          "school": "Вызов",
+          "castingTime": "1 бонусное действие",
+          "range": "60 футов",
+          "components": "В, С",
+          "materials": "",
+          "duration": "До 1 минуты",
+          "description": "Создайте клинок в видимом свободном месте. Сразу сделайте до двух рукопашных атак заклинанием по существам, незакреплённым предметам или строениям в 5 футах от него. Попадание наносит 4к12 урона силовым полем, критическое на 18–20 — всего 12к12. Бонусным действием переместите клинок до 30 футов в видимое свободное место и повторите атаки. Он проходит сквозь преграды."
+        },
+        "en": {
+          "name": "Blade of Disaster",
+          "school": "Conjuration",
+          "castingTime": "1 bonus action",
+          "range": "60 feet",
+          "components": "V, S",
+          "materials": "",
+          "duration": "Up to 1 minute",
+          "description": "Create a blade in a visible empty space. Make up to two melee spell attacks within 5 ft of it against creatures, loose objects or structures. Deal 4d12 force per hit or a total of 12d12 on a critical roll of 18–20. A bonus action moves it up to 30 ft to another visible empty space and repeats the attacks. It can pass through barriers."
+        },
+        "sr": {
+          "name": "Sečivo propasti",
+          "school": "Prizivanje",
+          "castingTime": "1 bonus akcija",
+          "range": "60 stopa",
+          "components": "V, S",
+          "materials": "",
+          "duration": "Do 1 minuta",
+          "description": "Stvorite sečivo na vidljivom slobodnom mestu. Izvedite do dva bliska napada čarolijom do 5 stopa od njega protiv stvorenja, slobodnih predmeta ili građevina. Pogodak nanosi 4d12 štete silom, a kritični na 18–20 ukupno 12d12. Bonus akcijom pomerite sečivo do 30 stopa na vidljivo slobodno mesto i ponovite napade. Prolazi kroz prepreke."
+        }
+      }
+    },
+    {
+      "id": "spell.silvery-barbs",
+      "searchAliases": [
+        "Серебряные шипы",
+        "Серебристые шипы",
+        "Серебряные колючки"
+      ],
+      "level": 1,
+      "schoolId": "enchantment",
+      "classIds": [
+        "bard",
+        "sorcerer",
+        "wizard"
+      ],
+      "sources": [
+        "SACOC"
+      ],
+      "ritual": false,
+      "concentration": false,
+      "texts": {
+        "ru": {
+          "name": "Серебристые колючки",
+          "school": "Очарование",
+          "castingTime": "1 реакция",
+          "range": "60 футов",
+          "components": "В",
+          "materials": "",
+          "duration": "Мгновенно",
+          "description": "Реакция на успешную атаку, проверку характеристики или спасбросок видимого существа. Оно перебрасывает к20 и берёт меньший результат. Другое видимое существо в пределах дистанции (можно себя) получает преимущество на ближайший такой бросок в течение минуты. Бонусы этого заклинания не складываются."
+        },
+        "en": {
+          "name": "Silvery Barbs",
+          "school": "Enchantment",
+          "castingTime": "1 reaction",
+          "range": "60 feet",
+          "components": "V",
+          "materials": "",
+          "duration": "Instantaneous",
+          "description": "React when a creature you see succeeds on an attack, ability check or save. It rerolls the d20 and keeps the lower result. Give another visible creature in range, possibly yourself, advantage on its next such roll within one minute. Only one such benefit can be active per creature."
+        },
+        "sr": {
+          "name": "Srebrno trnje",
+          "school": "Začaravanje",
+          "castingTime": "1 reakcija",
+          "range": "60 stopa",
+          "components": "V",
+          "materials": "",
+          "duration": "Trenutno",
+          "description": "Reagujte na uspešan napad, proveru osobine ili spasavanje vidljivog stvorenja. Ono ponavlja d20 i zadržava niži rezultat. Drugo vidljivo stvorenje u dometu, uključujući vas, dobija prednost na sledeće takvo bacanje tokom jednog minuta. Bonusi se ne sabiraju."
+        }
+      }
+    },
+    {
+      "id": "spell.borrowed-knowledge",
+      "searchAliases": [
+        "Заимствованное знание"
+      ],
+      "level": 2,
+      "schoolId": "divination",
+      "classIds": [
+        "bard",
+        "cleric",
+        "warlock",
+        "wizard"
+      ],
+      "sources": [
+        "SACOC"
+      ],
+      "ritual": false,
+      "concentration": false,
+      "texts": {
+        "ru": {
+          "name": "Заимствованные знания",
+          "school": "Прорицание",
+          "castingTime": "1 действие",
+          "range": "На себя",
+          "components": "В, С, М",
+          "materials": "Книга от 25 зм",
+          "duration": "1 час",
+          "description": "Выберите один навык, которым не владеете. Вы получаете владение им на час или до повторного наложения этого заклинания."
+        },
+        "en": {
+          "name": "Borrowed Knowledge",
+          "school": "Divination",
+          "castingTime": "1 action",
+          "range": "Self",
+          "components": "V, S, M",
+          "materials": "Book worth at least 25 gp",
+          "duration": "1 hour",
+          "description": "Gain proficiency for one hour in a skill you lack proficiency in. Casting this spell again ends the previous benefit."
+        },
+        "sr": {
+          "name": "Pozajmljeno znanje",
+          "school": "Proricanje",
+          "castingTime": "1 akcija",
+          "range": "Na sebe",
+          "components": "V, S, M",
+          "materials": "Knjiga vredna bar 25 zlatnika",
+          "duration": "1 sat",
+          "description": "Izaberite veštinu kojom ne vladate. Stičete obučenost u njoj na sat vremena ili do ponovnog bacanja ove čini."
+        }
+      }
+    },
+    {
+      "id": "spell.kinetic-jaunt",
+      "searchAliases": [
+        "Кинетическая прогулка",
+        "Кинетическое перемещение"
+      ],
+      "level": 2,
+      "schoolId": "transmutation",
+      "classIds": [
+        "bard",
+        "sorcerer",
+        "wizard"
+      ],
+      "sources": [
+        "SACOC"
+      ],
+      "ritual": false,
+      "concentration": true,
+      "texts": {
+        "ru": {
+          "name": "Кинетический рывок",
+          "school": "Преобразование",
+          "castingTime": "1 бонусное действие",
+          "range": "На себя",
+          "components": "С",
+          "materials": "",
+          "duration": "До 1 минуты",
+          "description": "Скорость ходьбы увеличивается на 10 футов. Вы не провоцируете атаки и проходите сквозь других существ без замедления. Если завершите ход в занятом пространстве, вас вернёт в последнее свободное место и вы получите 1к8 урона силовым полем."
+        },
+        "en": {
+          "name": "Kinetic Jaunt",
+          "school": "Transmutation",
+          "castingTime": "1 bonus action",
+          "range": "Self",
+          "components": "S",
+          "materials": "",
+          "duration": "Up to 1 minute",
+          "description": "Gain 10 ft walking speed, avoid opportunity attacks and move through occupied spaces without extra cost. End your turn inside another creature’s space and you return to your last free space, taking 1d8 force damage."
+        },
+        "sr": {
+          "name": "Kinetički skok",
+          "school": "Transmutacija",
+          "castingTime": "1 bonus akcija",
+          "range": "Na sebe",
+          "components": "S",
+          "materials": "",
+          "duration": "Do 1 minuta",
+          "description": "Brzina hoda raste za 10 stopa. Ne izazivate napade iz prilike i prolazite kroz zauzeta mesta bez usporavanja. Ako završite potez na zauzetom mestu, vraćate se na poslednje slobodno i trpite 1d8 štete silom."
+        }
+      }
+    },
+    {
+      "id": "spell.vortex-warp",
+      "searchAliases": [
+        "Вихревое искажение",
+        "Вихревой перенос"
+      ],
+      "level": 2,
+      "schoolId": "conjuration",
+      "classIds": [
+        "sorcerer",
+        "wizard"
+      ],
+      "sources": [
+        "SACOC"
+      ],
+      "ritual": false,
+      "concentration": false,
+      "texts": {
+        "ru": {
+          "name": "Вихревая деформация",
+          "school": "Вызов",
+          "castingTime": "1 действие",
+          "range": "90 футов",
+          "components": "В, С",
+          "materials": "",
+          "duration": "Мгновенно",
+          "description": "Другое видимое существо делает спасбросок Телосложения и может добровольно провалить его. При провале телепортируйте цель в видимое свободное место в пределах дистанции. Поверхность или жидкость должна удерживать цель, а пространства должно хватать без протискивания. Ещё 30 футов дистанции за круг выше 2-го."
+        },
+        "en": {
+          "name": "Vortex Warp",
+          "school": "Conjuration",
+          "castingTime": "1 action",
+          "range": "90 feet",
+          "components": "V, S",
+          "materials": "",
+          "duration": "Instantaneous",
+          "description": "Another creature you see may attempt or willingly fail a Constitution save. On failure teleport it to a visible vacant spot in range with a supporting surface or liquid and room to fit without squeezing. Add 30 ft of range per slot level above 2."
+        },
+        "sr": {
+          "name": "Vrtložni premeštaj",
+          "school": "Prizivanje",
+          "castingTime": "1 akcija",
+          "range": "90 stopa",
+          "components": "V, S",
+          "materials": "",
+          "duration": "Trenutno",
+          "description": "Drugo vidljivo stvorenje može pokušati spasavanje Izdržljivosti ili prihvatiti neuspeh. Pri neuspehu ga prenesite na vidljivo slobodno mesto u dometu. Podloga ili tečnost mora ga držati, uz dovoljno prostora bez stiskanja. Dodajte 30 stopa dometa po nivou iznad 2."
+        }
+      }
+    },
+    {
+      "id": "spell.wither-and-bloom",
+      "searchAliases": [
+        "Увядание и расцвет"
+      ],
+      "level": 2,
+      "schoolId": "necromancy",
+      "classIds": [
+        "druid",
+        "sorcerer",
+        "wizard"
+      ],
+      "sources": [
+        "SACOC"
+      ],
+      "ritual": false,
+      "concentration": false,
+      "texts": {
+        "ru": {
+          "name": "Увядание и цветение",
+          "school": "Некромантия",
+          "castingTime": "1 действие",
+          "range": "60 футов",
+          "components": "В, С, М",
+          "materials": "Засохшая лоза, свитая кольцом",
+          "duration": "Мгновенно",
+          "description": "В сфере радиусом 10 футов немагические растения увядают. Выбранные существа делают спасбросок Телосложения, получая 2к6 некротического урона при провале или половину при успехе. Одно существо в сфере может потратить кость хитов и восстановить результат броска плюс ваш заклинательный модификатор. За круг выше 2-го добавьте 1к6 урона и разрешите потратить ещё одну кость хитов."
+        },
+        "en": {
+          "name": "Wither and Bloom",
+          "school": "Necromancy",
+          "castingTime": "1 action",
+          "range": "60 feet",
+          "components": "V, S, M",
+          "materials": "Loop of dry vine",
+          "duration": "Instantaneous",
+          "description": "Nonmagical plants wilt in a 10-ft-radius sphere. Chosen creatures there take 2d6 necrotic damage, halved on a Constitution save. One creature there may spend a Hit Die to heal its roll plus your spellcasting modifier. Each slot level above 2 adds 1d6 damage and allows another Hit Die."
+        },
+        "sr": {
+          "name": "Venuće i cvetanje",
+          "school": "Nekromantija",
+          "castingTime": "1 akcija",
+          "range": "60 stopa",
+          "components": "V, S, M",
+          "materials": "Omča od suve loze",
+          "duration": "Trenutno",
+          "description": "Nemagične biljke venu u sferi poluprečnika 10 stopa. Izabrana stvorenja trpe 2d6 nekrotične štete, upola manje uz uspešno spasavanje Izdržljivosti. Jedno stvorenje može potrošiti kockicu života i povratiti rezultat plus vaš modifikator čini. Svaki nivo iznad 2 dodaje 1d6 štete i dozvoljava još jednu kockicu života."
         }
       }
     }

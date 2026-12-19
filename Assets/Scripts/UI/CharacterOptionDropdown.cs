@@ -22,7 +22,7 @@ namespace DnD.UI
             }
         }
 
-        public void Initialize(TMP_Dropdown dropdown, IReadOnlyList<CharacterOption> choices, string selectedId = null)
+        public void Initialize(TMP_Dropdown dropdown, IReadOnlyList<CharacterOption> choices, string selectedId = null, string keepId = null)
         {
             this.dropdown = dropdown;
             options.Clear();
@@ -42,6 +42,7 @@ namespace DnD.UI
                         Debug.LogWarning("Character options contain an empty or duplicate ID/name.");
                         continue;
                     }
+                    if (choice.id != keepId && !SourceManager.Allows(choice.sources)) continue;
                     options.Add(choice);
                     labels.Add(LocalizationManager.Option(choice.id, choice.displayName));
                     if (string.Equals(choice.id, selectedId, StringComparison.Ordinal))

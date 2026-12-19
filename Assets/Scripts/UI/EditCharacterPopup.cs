@@ -41,7 +41,9 @@ namespace DnD.UI
 
         private void OnClassChanged(int index)
         {
-            subclassChoice.Initialize(subclassDropdown, subclassPanel, classChoice.Selection?.id);
+            var classId = classChoice.Selection?.id;
+            var saved = classId == character?.characterClassId ? character?.characterSubclassId : null;
+            subclassChoice.Initialize(subclassDropdown, subclassPanel, classId, saved, keepId: saved);
         }
 
         private readonly CharacterOptionDropdown raceChoice = new();
@@ -65,10 +67,25 @@ namespace DnD.UI
             toggleMale.isOn = data.isMale;
             toggleFemale.isOn = !data.isMale;
             inputName.text = data.name;
-            raceChoice.Initialize(raceDropdown, optionsProfile != null ? optionsProfile.Races : null, data.raceId);
-            classChoice.Initialize(classDropdown, optionsProfile != null ? optionsProfile.Classes : null, data.characterClassId);
-            subclassChoice.Initialize(subclassDropdown, subclassPanel, classChoice.Selection?.id, data.characterSubclassId);
+            PopulateChoices(data.raceId, data.characterClassId, data.characterSubclassId);
             Show();
+        }
+
+        private void OnEnable() => SourceManager.Changed += RefreshSources;
+        private void OnDisable() => SourceManager.Changed -= RefreshSources;
+
+        private void RefreshSources()
+        {
+            if (character != null)
+                PopulateChoices(raceChoice.Selection?.id, classChoice.Selection?.id, subclassChoice.SelectedId);
+        }
+
+        private void PopulateChoices(string raceId, string classId, string subclassId)
+        {
+            raceChoice.Initialize(raceDropdown, optionsProfile?.Races, raceId, character.raceId);
+            classChoice.Initialize(classDropdown, optionsProfile?.Classes, classId, character.characterClassId);
+            var saved = classChoice.Selection?.id == character.characterClassId ? character.characterSubclassId : null;
+            subclassChoice.Initialize(subclassDropdown, subclassPanel, classChoice.Selection?.id, subclassId, keepId: saved);
         }
 
         public void ButtonSave()

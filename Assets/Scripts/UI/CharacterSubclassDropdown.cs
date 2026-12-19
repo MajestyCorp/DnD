@@ -13,13 +13,13 @@ namespace DnD.UI
             ? ids[dropdown.value] : null;
 
         public void Initialize(TMP_Dropdown dropdown, GameObject panel, string classId,
-            string selectedId = null, string emptyLabel = null)
+            string selectedId = null, string emptyLabel = null, string keepId = null)
         {
             this.dropdown = dropdown;
             ids.Clear();
             ids.Add(null);
             var labels = new List<string> { emptyLabel ?? LocalizationManager.Get("ui.none") };
-            var subclasses = SpellLibrary.Catalog?.GetSubclasses(classId, SpellLibrary.Language);
+            var subclasses = SpellLibrary.Catalog?.GetSubclasses(classId, SpellLibrary.Language, keepId);
             if (subclasses != null)
                 foreach (var subclass in subclasses)
                 {

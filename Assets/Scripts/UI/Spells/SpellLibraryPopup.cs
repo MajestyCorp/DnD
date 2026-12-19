@@ -55,16 +55,26 @@ namespace DnD.UI.Spells
             classIds.Clear();
             classIds.Add(null);
 
+            var knownClass = false;
             if (optionsProfile != null)
                 foreach (var option in optionsProfile.Classes)
-                    if (option != null)
+                {
+                    if (option == null) continue;
+                    if (option.id == character.characterClassId) knownClass = true;
+                    if (SourceManager.Allows(option.sources))
                         AddClass(option.id, LocalizationManager.Option(option.id, option.displayName), names);
+                }
 
             foreach (var entry in SpellLibrary.Catalog.Data.classes)
-                AddClass(entry.id, entry.GetName(SpellLibrary.Language), names);
+            {
+                if (entry.id == character.characterClassId) knownClass = true;
+                if (SourceManager.Allows(entry.sources))
+                    AddClass(entry.id, entry.GetName(SpellLibrary.Language), names);
+            }
 
-            // Non-casters and custom classes must still default to their own (possibly empty) list.
-            AddClass(character.characterClassId, character.characterClass, names);
+            // Keep custom classes, but let a disabled class fall back to the All filter.
+            if (!knownClass)
+                AddClass(character.characterClassId, character.characterClass, names);
             classFilter.ClearOptions();
             classFilter.AddOptions(names);
             classFilter.RefreshShownValue();
@@ -118,6 +128,22 @@ namespace DnD.UI.Spells
             base.OnHideAction(); 
             searchPending = false; 
             draft?.Cancel(); 
+        }
+
+        private void OnEnable() => SourceManager.Changed += RefreshSources;
+        private void OnDisable() => SourceManager.Changed -= RefreshSources;
+
+        private void RefreshSources()
+        {
+            if (!IsVisible || character == null || draft == null || !draft.IsActive) return;
+            var classId = classIds[classFilter.value];
+            var subclass = subclassChoice.SelectedId;
+            var level = levelFilter != null ? levelFilter.value : 0;
+            Initialize();
+            classFilter.SetValueWithoutNotify(Mathf.Max(0, classIds.IndexOf(classId)));
+            if (levelFilter != null) levelFilter.SetValueWithoutNotify(level);
+            RefreshSubclassFilter(subclass);
+            Refresh();
         }
 
         private void OnClassChanged(int index) 
